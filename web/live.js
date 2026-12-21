@@ -3,9 +3,9 @@ Object.assign(captions,DATA.scenes,{preview:'手动试演'})
 const validClips=Object.keys(DATA.labels).map(Number),ttlMs=1000
 function poseFeatures(tr,p){
  if(!tr?.base||!p?.left||!p?.right)return null
- let [x,y,z]=p.head
- return [tr.base[1]-y,tr.base[2]-z,-p.forward[1],p.right[0]-p.left[0],
-         p.left[1]-y,p.right[1]-y,z-p.left[2],z-p.right[2]].map(n=>Math.round(n*100))
+ const [,y]=p.head,left=localHand(p,p.left),right=localHand(p,p.right)
+ return [tr.base[1]-y,-localHand(p,tr.base)[2],-p.forward[1],right[0]-left[0],
+         left[1],right[1],left[2],right[2]].map(n=>Math.round(n*100))
 }
 function invalidate(g,why=''){
  const q=g.pipe
@@ -16,12 +16,12 @@ function invalidate(g,why=''){
  if(why)g.tip=why
 }
 function startExample(g,event,manualId){
- if(g.stop||g.passing||g.pipe||g.act||g.guest||g.pending||g.t<g.cool)return
+ if(g.following||g.signaling||g.stop||g.passing||g.pipe||g.act||g.guest||g.pending||g.t<g.cool)return
  atRest(g)
  requestAction(g,event,null,manualId)
 }
 function requestAction(g,event,pose,manual=0){
- if(!LIVE||g.passing||!Object.prototype.hasOwnProperty.call(captions,event)||g.pipe||g.stop||g.act||!g.near||g.t<g.cool)return
+ if(!LIVE||g.following||g.signaling||event==='rally'||g.passing||!Object.prototype.hasOwnProperty.call(captions,event)||g.pipe||g.stop||g.act||!g.near||g.t<g.cool)return
  if(manual?!validClips.includes(manual)||event!=='preview':event==='preview')return
  g.failure='';g.armed=false
  g.tip=manual?'正在生成 · '+DATA.labels[manual]:captions[event]+' · 千问正在判断'
@@ -90,7 +90,7 @@ function commitLive(g,tracked){
   if(!tracked||g.act!==q.act||g.act.cancelled!=null||g.stop)invalidate(g)
   return
  }
- if(!tracked||g.passing||!g.near||g.stop||g.act||g.t<g.cool){invalidate(g,'已撤销本次回应');return}
+ if(!tracked||g.following||g.signaling||g.passing||!g.near||g.stop||g.act||g.t<g.cool){invalidate(g,'已撤销本次回应');return}
  if(now-q.start>=ttlMs){invalidate(g,'首帧超时，本次未执行');return}
  if(!q.received)return
  const {id,event,requestId,modelMs,mode}=q.result

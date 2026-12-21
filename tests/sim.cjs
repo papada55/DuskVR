@@ -24,7 +24,7 @@ const {DATA,readHands,direction,xyz,Tracker,Encounter,Avatar,updateTracked,repla
  '\nreturn {DATA,readHands,direction,xyz,Tracker,Encounter,Avatar,updateTracked,replayPose,atRest}')(process.env.SOMA_TOKEN,request,function(){})
 const scenarios=[
  ['approach','grip'],['wave','wrist'],['bow','grip'],['welcome','wrist'],['hand','grip'],
- ['wave','grip',1.25],['halt','wrist'],['neutral','grip']
+ ['wave','grip',1.25],['halt','wrist'],['neutral','grip'],['rally','grip'],['rally','wrist']
 ]
 const hz=72,period=1000/hz,keys=[6,14,42]
 const xyzObj=([x,y,z])=>({x,y,z})
@@ -36,7 +36,8 @@ function syntheticXR(mode){
   return {handedness:side,...(mode==='grip'?{gripSpace:handle}:{hand:new Map([['wrist',handle]])})}
  })
  return function readFrame(raw){
-  const pitch=Math.atan2(raw.forward[1],-raw.forward[2])
+  const pitch=Math.asin(raw.forward[1])/2,yaw=Math.atan2(-raw.forward[0],-raw.forward[2])/2
+  const sx=Math.sin(pitch),cx=Math.cos(pitch),sy=Math.sin(yaw),cy=Math.cos(yaw)
   const get=(handle,space)=>{
    assert.equal(space,ref)
    return {emulatedPosition:false,transform:{position:xyzObj(raw[handle.side])}}
@@ -44,7 +45,7 @@ function syntheticXR(mode){
   const frame={
    session:{inputSources},
    getViewerPose:()=>({emulatedPosition:false,transform:{position:xyzObj(raw.head),
-    orientation:{x:Math.sin(pitch/2),y:0,z:0,w:Math.cos(pitch/2)}}}),
+    orientation:{x:sx*cy,y:sy*cx,z:-sy*sx,w:cy*cx}}}),
    [mode==='grip'?'getPose':'getJointPose']:get
   }
   const pose=frame.getViewerPose(ref)
@@ -65,7 +66,7 @@ fs.mkdirSync(dir,{recursive:true})
 for(const file of [summary,frames])fs.writeFileSync(file,'',{flag:'wx'})
 const save=()=>fs.writeFileSync(summary,JSON.stringify(report,null,2)+'\n')
 async function trial(caseId,[event,mode,amplitude=1]){
- const responds=!['halt','neutral'].includes(event)
+ const rally=event==='rally',responds=!rally&&!['halt','neutral'].includes(event)
  const row={caseId,event,mode,amplitude,onsetMs:event==='neutral'?null:1450,events:[],http:[],
   crossingsMs:{},id:null,requestId:null,modelMs:null,roundtripMs:null,visibleMs:null,committedMs:null,
   detectedMs:null,onsetToVisibleMs:null,frames:0,longestGapMs:0,skippedTicks:0}
@@ -87,6 +88,7 @@ async function trial(caseId,[event,mode,amplitude=1]){
    const raw=replayPose(event,t)
    if(amplitude!==1)raw.right[0]=.23+amplitude*(raw.right[0]-.23)
    const p=readFrame(raw)
+   assert(separation(p.forward,raw.forward)<1e-6)
    const moved=Math.max(...['head','left','right'].map(k=>separation(p[k],ref[k])))
    if(moved>=.01)row.input10mmMs??=stamp
    const observed=updateTracked(g,tr,p,dt)
@@ -105,6 +107,14 @@ async function trial(caseId,[event,mode,amplitude=1]){
    }
    avatar.updateNPC(g)
    const ready=now()
+   if(rally){
+    assert(avatar.vertices.every(Number.isFinite))
+    if(!row.detectedMs)assert(!g.following&&g.npcZ===0)
+    else{
+     assert(g.following&&!g.stop&&!g.passing)
+     if(g.travel>=.01)row.recognitionToTravel10mmMs??=ready-row.detectedMs
+    }
+   }
    let delta=0
    if(g.act){
     idle.updateNPC({...g,act:null})
@@ -120,17 +130,22 @@ async function trial(caseId,[event,mode,amplitude=1]){
     }
    }
    trace.push(JSON.stringify({caseId,t,gameT:g.t,head:p.head,left:p.left,right:p.right,forward:p.forward,
-    event:observed,act:g.act?.id,look:g.look,attention:g.attention,delta,stop:g.stop,readyMs:ready}))
+    event:observed,act:g.act?.id,npcX:g.npcX,npcZ:g.npcZ,following:g.following,look:g.look,attention:g.attention,delta,stop:g.stop,readyMs:ready}))
    row.frames++
    if(g.failure){row.failure=String(g.failure);break}
-   if(!responds&&t>=4.25)break
+   if(!responds&&t>=(rally?12:4.25))break
    if(responds&&row.visibleMs!==null&&!g.act&&!g.inflight){
     row.finishedMs=ready
     break
    }
    if(responds&&t>12)break
   }
-  const expected=responds?[event]:event==='halt'?['halt','resume']:[]
+  if(rally){
+   assert(g.npcX>1.9&&g.npcZ>3.9&&Math.abs(g.dist-1.55)<.06&&!g.chasing)
+   assert(row.recognitionToTravel10mmMs>0&&g.travel>4)
+   Object.assign(row,{gapM:g.dist,npcTravelM:g.travel})
+  }
+  const expected=responds||rally?[event]:event==='halt'?['halt','resume']:[]
   assert(row.calibratedMs!=null,'calibration missing')
   assert.deepEqual(row.events.map(e=>e.event),expected)
   assert.equal(row.http.length,Number(responds),'request count')

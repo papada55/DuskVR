@@ -23,7 +23,7 @@ async function run(xr){
  requests=0
  const start=performance.now()
  let elapsed=0,peak=0,min=Infinity,passed=false,visible=false
- const trace=[]
+ const trace=[],delivery={}
  while(elapsed<7.6){
   const t=(performance.now()-start)/1000,dt=t-elapsed
   elapsed=t
@@ -31,7 +31,14 @@ async function run(xr){
   else {g.advance(dt);g.commit()}
   npc.updateNPC(g)
   assert(npc.vertices.every(Number.isFinite))
-  if(g.act&&g.act.count>8)visible=true
+  if(g.pipe)delivery.sent??=g.t
+  if(g.act){
+   delivery.began??=g.t
+   if(g.act.count>8)visible=true
+   delivery.frames=g.act.count
+   if(g.act.cancelled!=null)delivery.cancelled??=g.act.cancelled
+  }
+  if(g.history[0]?.stats)delivery.receipt??=g.t
   if(g.passing&&g.z<0)passed=true
   peak=Math.max(peak,Math.abs(g.npcX))
   min=Math.min(min,Math.hypot(g.x-g.npcX,g.z))
@@ -53,10 +60,10 @@ async function run(xr){
  if(xr)assert(requests<=1)
  else assert.equal(requests,1)
  if(!xr){
-  assert(visible&&g.history.length===1&&g.history[0].stats?.returned)
+  assert(visible&&g.history.length===1&&g.history[0].stats?.returned,JSON.stringify({visible,delivery,history:g.history}))
   if(process.argv[3])fs.writeFileSync(process.argv[3],trace.join('\n')+'\n',{flag:'wx'})
  }
  console.log(JSON.stringify({via:xr?'simulated headset':'desktop',requests,decision:g.history[0]?.id??null,
-  peak,min,begin:g.lastPass.start,settled:g.lastPass.end,samples:trace.length}))
+  peak,min,delivery,begin:g.lastPass.start,settled:g.lastPass.end,samples:trace.length}))
 }
 run(false).then(()=>run(true)).catch(err=>{console.error(err);process.exitCode=1})

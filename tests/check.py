@@ -25,6 +25,7 @@ def run(out):
     send('POST','/infer',dict(data,id=6),400)
     send('POST','/preview',{'id':3},400)
     send('POST','/infer',dict(data,event='halt'),400)
+    send('POST','/infer',dict(data,event='rally'),400)
     rows=[]
     def stream(payload):
         preview='id' in payload
@@ -78,11 +79,12 @@ def run(out):
         env2=dict(os.environ,SOMA_TOKEN=key)
         node=shutil.which('node')
         subprocess.run([node,str(Path(__file__).resolve().parent/'stream.cjs'),str(page),str(out)],cwd=out,check=True,timeout=25)
-        for test,args in [('passing.cjs',[]),('footwork.cjs',[str(out/'action22.bin')])]:
+        for test,args in [('passing.cjs',[]),('footwork.cjs',[str(out/'action22.bin')]),
+                          ('rally.cjs',[]),('rally-rig.cjs',[]),('follow.cjs',[])]:
             subprocess.run([node,str(Path(__file__).resolve().parent/test),str(page),*args],cwd=out,check=True,timeout=30)
         if '--xr' in sys.argv:
             subprocess.run([node,str(Path(__file__).resolve().parent/'live-pass.cjs'),str(page)],cwd=out,env=env2,check=True,timeout=40)
-            subprocess.run([node,str(Path(__file__).resolve().parent/'sim.cjs'),'http://127.0.0.1:8877',str(out),str(page)],cwd=out,env=env2,check=True,timeout=115)
+            subprocess.run([node,str(Path(__file__).resolve().parent/'sim.cjs'),'http://127.0.0.1:8877',str(out),str(page)],cwd=out,env=env2,check=True,timeout=150)
     elif '--xr' in sys.argv:
                     raise RuntimeError('Node.js is required for --xr')
 

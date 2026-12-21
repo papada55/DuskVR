@@ -73,7 +73,7 @@ function stageGL(gl){
   tri(a,b,c,[1,.68,.39]);tri(a,c,d,[1,.68,.39])
  }
  const floor=buf(new Float32Array(geo)),shade=buf(new Float32Array(shades))
- const panel=buf(new Float32Array([-.96,2.29,-2.30,.96,2.29,-2.30,-.96,1.93,-2.30,.96,1.93,-2.30]))
+ const placard=new Float32Array(12),panel=buf(placard)
  const uv=buf(new Float32Array([0,0,0,1,0,0,0,1,0,1,1,0]))
  const points=buf(new Float32Array(6)),dots=buf(new Float32Array([.2,.95,1,.2,.95,1]))
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture)
@@ -103,7 +103,14 @@ function stageGL(gl){
   update(mesh,npc.vertices);update(cloth,colors)
   const arr=[p.left,p.right].filter(Boolean).flat()
   if(arr.length)update(points,new Float32Array(arr))
-  const sub=g.stop?'互动暂停':(g.passing||g.inflight||g.act||g.failure)?g.tip:'挥手  ·  张臂  ·  鞠躬  ·  右手前伸    /    双手交叉暂停'
+  // Keep the text facing the headset even when the player doubles back.
+  const yaw=Math.atan2(g.x-g.npcX,g.z-g.npcZ),cx=Math.cos(yaw),sx=Math.sin(yaw)
+  for(let i=0;i<4;i++){
+   const x=i%2 ? .96 : -.96
+   placard.set([x*cx-.1*sx,i<2?2.29:1.93,-x*sx-.1*cx-2.2],3*i)
+  }
+  update(panel,placard)
+  const sub=g.stop?'互动暂停':g.passing?g.tip:g.following?'双手交叉停止跟随':(g.inflight||g.act||g.failure)?g.tip:'左手放低，右手在头旁画圈集合  ·  交叉示停'
   if(last!==note+sub){
    c.fillStyle='#17182d';c.fillRect(0,0,1024,192);c.textAlign='center'
    c.font='bold 46px sans-serif';c.fillStyle='#ffdbab';c.fillText(note,512,78,990)
@@ -114,13 +121,13 @@ function stageGL(gl){
    let vp=layer.getViewport(view)
    gl.viewport(vp.x,vp.y,vp.width,vp.height)
    gl.uniformMatrix4fv(eye,false,view.transform.inverse.matrix);gl.uniformMatrix4fv(proj,false,view.projectionMatrix)
-   gl.uniform3f(off,0,0,0);gl.uniform1i(board,0)
+   gl.uniform3f(off,Math.round(p.head[0]),0,Math.round(p.head[2]));gl.uniform1i(board,0)
    bind(xyz,floor);bind(rgb,shade);gl.drawArrays(gl.TRIANGLES,0,groundCount)
-   gl.uniform3f(off,g.npcX,0,0);gl.drawArrays(gl.TRIANGLES,groundCount,geo.length/3-groundCount)
+   gl.uniform3f(off,g.npcX,0,g.npcZ);gl.drawArrays(gl.TRIANGLES,groundCount,geo.length/3-groundCount)
    gl.uniform3f(off,0,0,0)
    if(arr.length){bind(xyz,points);bind(rgb,dots);gl.drawArrays(gl.POINTS,0,arr.length/3)}
-   gl.uniform3f(off,g.npcX,0,0);gl.uniform1i(board,1);bind(xyz,panel);bind(rgb,uv);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
-   gl.uniform1i(board,0);gl.uniform3f(off,g.npcX,0,-2.2);bind(xyz,mesh);bind(rgb,cloth)
+   gl.uniform3f(off,g.npcX,0,g.npcZ);gl.uniform1i(board,1);bind(xyz,panel);bind(rgb,uv);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+   gl.uniform1i(board,0);gl.uniform3f(off,g.npcX,0,g.npcZ-2.2);bind(xyz,mesh);bind(rgb,cloth)
    gl.drawElements(gl.TRIANGLES,F.length,gl.UNSIGNED_SHORT,0)
   }
  }
@@ -158,10 +165,14 @@ async function enterXR(status,onExit){
     if(!pose||pose.emulatedPosition){updateTracked(g,tr,null,dt);return}
     const p=readHands(f,space)
     p.head=xyz(pose.transform.position);p.forward=direction(pose.transform.orientation);p.t=t
-    if(['left','right'].some(k=>inputs[k]&&p.source[k]&&inputs[k]!==p.source[k])){tr.reset();atRest(g)}
+    if(['left','right'].some(k=>inputs[k]&&p.source[k]&&inputs[k]!==p.source[k])){
+     tr.clear('追踪设备切换，请重新放低双手')
+     g.cancelFollow('追踪设备切换，已停止跟随')
+     invalidate(g)
+    }
     Object.assign(inputs,p.source)
     updateTracked(g,tr,p,dt)
-    const note=g.passing&&!g.stop?g.passState:!g.near?'请面向角色，保持合适距离':tr.note
+    const note=!tr.prev||g.stop?tr.note:g.passing?g.passState:g.following?g.state+' · '+g.dist.toFixed(1)+' m':tr.note
     render(layer,pose,g,p,note)
    }catch(e){status('VR 运行中断 · '+e.message);session.end().catch(()=>{})}
   }

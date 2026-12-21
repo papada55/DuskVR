@@ -42,7 +42,7 @@ def chunk(item, part, progress, opener):
     pos = part.stat().st_size if part.exists() else 0
     if pos >= size:
         return
-    headers = {'User-Agent':'DuskVR-Installer/3.1', 'Accept-Encoding':'identity'}
+    headers = {'User-Agent':'DuskVR-Installer/3.2', 'Accept-Encoding':'identity'}
     if pos:
         headers['Range'] = 'bytes=%d-' % pos
     if urllib.parse.urlsplit(item['url']).scheme != 'https':

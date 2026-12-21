@@ -47,6 +47,11 @@ canvas:active{cursor:grabbing}
 .pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
 .gestures{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .gestures button{padding:8px 11px}
+.command{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.command small{flex:1;min-width:175px}
+#rally{min-width:126px}
+#rally[aria-pressed=true]{border-color:var(--teal);color:#1b2831;background:var(--teal)}
+#rally[aria-pressed=true] kbd{color:inherit}
 kbd{font:12px monospace;color:#c3cadc;margin-right:6px}
 .result{background:linear-gradient(105deg,#242334,#1a1b2a);border:1px solid #ffffff17;border-radius:12px;padding:14px 17px}
 .resultHead{color:var(--teal);font-size:13px;flex-wrap:wrap;gap:4px}
@@ -97,6 +102,10 @@ footer{border-top:1px solid #ffffff1c;padding:14px 0;margin-top:18px;flex-wrap:w
 </div>
 <button id="halt" aria-pressed="false">示停 · 空格</button>
 </div>
+<div class="command">
+<button class="mint" id="rally" aria-pressed="false" aria-keyshortcuts="5"><kbd>5</kbd><span id="rallyText">向我集合</span></button>
+<small id="rallyHelp">按 5 集合，用 WASD 移动。停下时迎宾员会等你，再按 5 解除跟随。</small>
+</div>
 <div class="result" role="status" aria-live="polite" aria-atomic="true">
 <div class="resultHead"><b id="source">互动记录</b><span id="speed"></span></div>
 <div id="result">走近迎宾员，或选择一个情境开始体验。</div>
@@ -120,8 +129,9 @@ footer{border-top:1px solid #ffffff1c;padding:14px 0;margin-top:18px;flex-wrap:w
 <button id="enter" class="mint" disabled>进入 VR · PICO 4 Pro</button>
 <small role="status" id="xrstatus">正在检查 WebXR 支持</small>
 <div class="buttonLine"><select id="kind" aria-label="模拟头显和双手的轨迹">
-<option value="pass">迎面走过</option><option value="wave">挥手</option><option value="welcome">张臂</option><option value="bow">鞠躬</option><option value="hand">右手前伸</option><option value="halt">交叉暂停</option><option value="approach">走近</option><option value="idle">静止</option>
+<option value="rally">向我集合</option><option value="pass">迎面走过</option><option value="wave">挥手</option><option value="welcome">张臂</option><option value="bow">鞠躬</option><option value="hand">右手前伸</option><option value="halt">交叉暂停</option><option value="approach">走近</option><option value="idle">静止</option>
 </select><button id="replay">模拟三点追踪</button></div>
+<small style="margin-top:9px">集合时左手放低，右手在头旁向前伸一点，竖着画一整圈。双手在胸前交叉可示停。</small>
 </section>
 </aside>
 </div>

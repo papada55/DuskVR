@@ -216,7 +216,7 @@ def setup():
                 with contextlib.suppress(OSError):CACHE.rmdir()
 
 def main():
-    parser=argparse.ArgumentParser(description='Dusk VR 3.1 · 一键安装，离线推理')
+    parser=argparse.ArgumentParser(description='Dusk VR 3.2 · 一键安装，离线推理')
     parser.add_argument('--install-only',action='store_true',help='仅安装文件，不启动模型')
     parser.add_argument('--no-browser',action='store_true',help='不自动打开浏览器')
     parser.add_argument('--usb',action='store_true',help='从已授权 PICO 连接')

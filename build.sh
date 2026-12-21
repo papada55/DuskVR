@@ -2,7 +2,7 @@
 # Repack using the embedded, relocatable runtime from the published tarball.
 set -euo pipefail
 cd "$(dirname "$0")"
-name=DuskVR-3.1-Online-Ubuntu-x86_64-RTX5090.tar.xz
+name=DuskVR-3.2-Online-Ubuntu-x86_64-RTX5090.tar.xz
 out="${OUTPUT:-dist}"
 mkdir -p "$out"
 stage=$(mktemp -d "$out/.repack-XXXXXX")

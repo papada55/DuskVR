@@ -1,0 +1,178 @@
+{
+  "version": "3.2",
+  "sha256": "98c217c77451235c1b81d4a64145b09bbb591c82e16d42e49be0cca51cd91ecf",
+  "bytes": 8638088,
+  "scope": "Ubuntu RTX 5090, installed local package, reused previously installed runtime and weights. Simulated XR input only.",
+  "originalAttempt": {
+    "wait": 1,
+    "postflight": 0,
+    "issue": "Second desktop crossing missed the returned status in the client record. Exact cause unknown."
+  },
+  "retest": {
+    "wait": 0,
+    "postflight": 0,
+    "change": "Unchanged application and thresholds. Added frame and receipt timing to live-pass test and retained test logs."
+  },
+  "gestures": {
+    "network": false,
+    "realHeadset": false,
+    "positives": 64,
+    "negatives": 71,
+    "controls": 28,
+    "interruptions": 8,
+    "triggers": [
+      {
+        "hz": 24,
+        "at": 3.1666666666666665,
+        "gap": 1.561318382123139
+      },
+      {
+        "hz": 60,
+        "at": 3.1333333333333333,
+        "gap": 1.5618420698301922
+      },
+      {
+        "hz": 72,
+        "at": 3.138888888888889,
+        "gap": 1.5615290587507487
+      },
+      {
+        "hz": 120,
+        "at": 3.1333333333333333,
+        "gap": 1.5619591645346382
+      }
+    ]
+  },
+  "pursuit": {
+    "routes": 24,
+    "rates": [
+      24,
+      60,
+      72,
+      120
+    ],
+    "requests": 0,
+    "peakSpeedMps": 1.950000000000105,
+    "minCenterGapM": 0.89782410736498,
+    "settledGapM": [
+      1.5613421122019393,
+      1.5619560826404828
+    ],
+    "crossings": 4,
+    "minCrossingGapM": 0.89782410736498
+  },
+  "rig": {
+    "wristError": 0.04529738792414287,
+    "peakSpeed": 5.127032902414827,
+    "minHeight": 2.224844320153352e-05,
+    "maxHeight": 0.00018954936240334064,
+    "slip": 4.972820174300706e-16,
+    "rotationError": 3.331298634168256e-08
+  },
+  "xrTiming": "Elapsed milliseconds on a monotonic clock. Hand motion begins 1450 ms into each session. Travel refers to 1 cm of horizontal NPC displacement, excluding display latency.",
+  "simulatedXR": [
+    {
+      "mode": "grip",
+      "measuredHz": 71.99495696325002,
+      "longestGapMs": 16.0010239999977,
+      "detectedMs": 3139.7296729999944,
+      "recognitionToTravel10mmMs": 72.12467100000504,
+      "gapM": 1.5614918673385882,
+      "npcTravelM": 4.984472184872687,
+      "gestureToDetectionMs": 1689.7296729999944,
+      "inferenceRequests": 0
+    },
+    {
+      "mode": "wrist",
+      "measuredHz": 71.99661210942142,
+      "longestGapMs": 15.446330999999258,
+      "detectedMs": 3126.784104999999,
+      "recognitionToTravel10mmMs": 69.74152499999036,
+      "gapM": 1.5615072359032505,
+      "npcTravelM": 4.9845629765663375,
+      "gestureToDetectionMs": 1676.7841049999988,
+      "inferenceRequests": 0
+    }
+  ],
+  "regression": {
+    "passing": {
+      "routes": 42,
+      "network": false,
+      "desktopHz": [
+        24,
+        60,
+        72,
+        120
+      ],
+      "trackedHz": 72,
+      "completedYields": 21,
+      "minCenterGapM": 0.8694002380263406,
+      "peakShiftM": 1.1,
+      "peakYawDeg": 55.00394833255903
+    },
+    "crossings": [
+      {
+        "via": "desktop",
+        "requests": 1,
+        "decision": 22,
+        "peak": 1.1,
+        "min": 1.1000012639258083,
+        "delivery": {
+          "sent": 1.801503323,
+          "began": 2.0502690909999997,
+          "frames": 299,
+          "receipt": 2.6759556799999995,
+          "cancelled": 2.8899836899999998
+        },
+        "begin": 2.468255249,
+        "settled": 6.462247680999999,
+        "samples": 400
+      },
+      {
+        "via": "simulated headset",
+        "requests": 0,
+        "decision": null,
+        "peak": 1.1,
+        "min": 0.8678973047815906,
+        "delivery": {},
+        "begin": 2.2454353449999997,
+        "settled": 5.608200719,
+        "samples": 0
+      },
+      {
+        "via": "desktop",
+        "requests": 1,
+        "decision": 22,
+        "peak": 1.1,
+        "min": 1.1000217998552375,
+        "delivery": {
+          "sent": 1.7993047700000002,
+          "began": 2.0332838539999996,
+          "frames": 299,
+          "receipt": 2.653660799999999,
+          "cancelled": 2.9001761016666663
+        },
+        "begin": 2.4631649149999992,
+        "settled": 6.468287409999999,
+        "samples": 0
+      },
+      {
+        "via": "simulated headset",
+        "requests": 0,
+        "decision": null,
+        "peak": 1.1,
+        "min": 0.8681308551663399,
+        "delivery": {},
+        "begin": 2.2475134940000006,
+        "settled": 5.6001553930000005,
+        "samples": 0
+      }
+    ],
+    "verifiedSocialStreams": 65,
+    "qwenSelections": 35,
+    "qwenUnique": 22,
+    "qwenMedianInitial8FramesMs": 190.404377062805,
+    "uniqueManualStreams": 30,
+    "simulatedXRPasses": 10
+  }
+}
