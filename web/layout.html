@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>暮色相逢 · DuskVR</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f3ee;--sub:#bcbaca;--gold:#ffc58e;--teal:#9fe7dc;--edge:#39394d;--panel:#1c1c2b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 28% 0,#312739 0,transparent 63%),#10101b;font:15px/1.5 system-ui,"Microsoft Yahei","Noto Sans CJK SC",sans-serif;min-height:100vh}
+main{max-width:1550px;margin:auto;padding:0 clamp(14px,3vw,50px) 22px}
+header,.row,.brand,.controls,.meta,.status,.tools,.resultHead,footer,.buttonLine{display:flex;align-items:center;gap:10px}
+header,.controls,.resultHead,footer{justify-content:space-between}
+header{min-height:78px;flex-wrap:wrap;padding:14px 0}
+.brand{gap:12px}.logo{width:39px;color:var(--gold)}
+h1{margin:0;letter-spacing:4px;font:600 26px/1.4 "Songti SC",serif}
+.tag,.minor{font:12px monospace;letter-spacing:2px;color:var(--sub)}
+.tag{padding-left:14px;border-left:1px solid #ffffff38}
+button,select{border:1px solid #48475c;background:#29293c;color:var(--ink);border-radius:9px;min-height:40px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+button{touch-action:manipulation;user-select:none;white-space:nowrap;transition:background-color .15s,border-color .15s}
+button:not(:disabled):hover,button.live,button[aria-pressed=true]{background:#404158;border-color:#bac5df}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled,select:disabled{cursor:default;opacity:.45}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.primary{color:#332231;background:var(--gold);font-weight:700;border-color:var(--gold)}
+button.primary:not(:disabled):hover{background:#ffdcab;color:#251f28}
+button.mint{background:#234044;color:#baf5e9;border-color:#48817f}
+button.mint:not(:disabled):hover{background:#315458;border-color:var(--teal)}
+.tools button{font-size:13px;min-height:35px;padding:6px 12px}
+#quit{background:transparent;color:#f8bcac;border-color:#704c59}#quit:not(:disabled):hover{background:#593c49}
+#launch{padding:10px 15px;border-radius:10px;border:1px solid #846141;background:#412f2a;color:#ffd5ab;margin-bottom:18px;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(293px,24vw,345px);gap:clamp(14px,1.7vw,26px);align-items:start}
+.stage,.sidebar,.picker,.row,.meta{min-width:0}
+.scene{overflow:hidden;position:relative;background:#302d46;border-radius:17px;box-shadow:0 14px 38px #0002}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.status,#hint{position:absolute;pointer-events:none;background:#19182edb;backdrop-filter:blur(8px);border-radius:99px;font-size:14px;padding:8px 14px}
+.status{top:14px;left:14px;font-size:13px}.status span{color:#ffdfba;border-left:1px solid #ffffff45;padding-left:10px;font:14px monospace}
+#dot{display:block;border-radius:50%;width:8px;height:8px;background:#b8b2c9}
+#dot.active{background:#89f4d7;box-shadow:0 0 10px #89f4d7}
+#hint{width:max-content;max-width:94%;bottom:12px;left:50%;transform:translateX(-50%);text-align:center;overflow-wrap:anywhere}
+.controls{padding:14px 0;flex-wrap:wrap}
+.pad{display:grid;grid-template-columns:repeat(3,36px);gap:3px}
+.pad button{min-height:26px;line-height:1;padding:5px;touch-action:none;border-radius:6px}
+.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
+.gestures{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.gestures button{padding:8px 11px}
+kbd{font:12px monospace;color:#c3cadc;margin-right:6px}
+.result{background:linear-gradient(105deg,#242334,#1a1b2a);border:1px solid #ffffff17;border-radius:12px;padding:14px 17px}
+.resultHead{color:var(--teal);font-size:13px;flex-wrap:wrap;gap:4px}
+#speed{font-size:12px;color:#c4c4d3;font-variant-numeric:tabular-nums}
+#result{margin-top:6px;font-size:16px;overflow-wrap:anywhere}
+.sidebar{background:var(--panel);border:1px solid #373549;border-radius:17px;padding:0 20px}
+section.picker{padding:18px 0}section.picker+section.picker{border-top:1px solid #ffffff20}
+h2{margin:0;font-size:16px;font-weight:650;letter-spacing:.5px}
+h2 .minor{color:var(--gold);font-size:12px;margin-left:9px;letter-spacing:1px}
+p,small,footer{color:var(--sub);font-size:13px;line-height:1.65}
+p{margin:5px 0 11px}small{display:block}
+select{display:block;width:100%;min-width:0;text-overflow:ellipsis;background:#131421;border-color:#44435a;padding:9px}
+.picker>button{width:100%;margin-top:9px}
+#xrstatus{margin:6px 0 13px}
+.buttonLine{gap:7px}.buttonLine button{font-size:13px;padding:8px 10px}
+#situation{line-height:1.55;margin:7px 0 0;color:#dad8e6;font-size:13px;overflow-wrap:anywhere}
+footer{border-top:1px solid #ffffff1c;padding:14px 0;margin-top:18px;flex-wrap:wrap}
+.legend{display:flex;gap:17px}.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#7edce9}.legend span+span:before{background:var(--gold)}
+@media(max-width:1140px){.controls{gap:9px}.gestures button{padding:8px}.tag{font-size:11px}.sidebar{padding:0 15px}.pad{grid-template-columns:repeat(3,32px)}}
+@media(max-width:1020px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;padding:0 18px}.sidebar .picker+.picker{border:0}.sidebar .picker:last-child{grid-column:1/-1;border-top:1px solid #ffffff20;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9px 20px}.picker:last-child #enter{margin:0;grid-row:2;grid-column:1}.picker:last-child #xrstatus{margin:0;grid-row:1;grid-column:2}.tag{display:none}}
+@media(max-width:700px){main{padding:0 12px 14px}.sidebar{display:block;border-radius:12px}.sidebar .picker:last-child{display:block}.sidebar .picker+.picker{border-top:1px solid #ffffff20}.picker:last-child #enter{margin-top:10px}.picker:last-child #xrstatus{margin:6px 0 12px}.brand{gap:7px}.logo{width:30px}h1{font-size:21px;letter-spacing:2px}.tools{gap:5px}.tools button{font-size:12px;padding:5px 8px}header{min-height:58px;padding:11px 0}.scene{border-radius:12px}.status,#hint{font-size:11px;padding:4px 9px}.status{top:6px;left:6px;gap:6px}.status span{font-size:12px;padding-left:7px}#hint{bottom:5px}.controls{padding:11px 0}.gestures{width:100%;order:3}.row{gap:7px}.pad{grid-template-columns:repeat(3,36px)}.pad button{min-height:32px}.gestures button,#go,#halt{padding:7px 8px;font-size:13px}.result{padding:10px 13px}#result{font-size:14px}footer{margin-top:14px}}
+@media(max-width:372px){.pad{grid-template-columns:repeat(3,30px)}#go,#halt{padding:6px;font-size:12px}kbd{margin-right:4px}.tools{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="11" fill="currentColor"/><path d="M1 29L14 17L21 26L28 20L39 29Z" fill="#241e30" stroke="currentColor" stroke-width="2"/><path d="M8 34H32" stroke="currentColor" stroke-width="2"/></svg>
+<h1>暮色相逢</h1><span class="tag">DUSK VR　/　SOMA 77</span>
+</div>
+<div class="tools"><button id="bones" aria-pressed="false">显示骨架</button><button id="reset">复位 R</button><button id="quit">退出推理</button></div>
+</header>
+<div id="launch" role="status">直接打开此页面无法实时推理。请运行 Start-DuskVR，从启动器进入游戏。</div>
+<div class="layout">
+<div class="stage">
+<div class="scene">
+<canvas id="world" width="1200" height="680" tabindex="0" aria-label="蓝衣玩家和橙衣迎宾员。拖动画面可以旋转视角。"></canvas>
+<div class="status"><i id="dot"></i><b id="state">准备中</b><span id="distance"></span></div>
+<div id="hint" aria-live="polite">正在载入角色</div>
+</div>
+<div class="controls">
+<div class="row"><button class="primary" id="go">▶ 自动走近</button>
+<div class="pad" role="group" aria-label="移动方向"><button data-key="KeyW" aria-label="向前">↑</button><button data-key="KeyA" aria-label="向左">←</button><button data-key="KeyS" aria-label="后退">↓</button><button data-key="KeyD" aria-label="向右">→</button></div></div>
+<div class="gestures" role="group" aria-label="玩家手势">
+<button data-act="wave"><kbd>1</kbd>挥手</button><button data-act="bow"><kbd>2</kbd>鞠躬</button><button data-act="welcome"><kbd>3</kbd>张臂</button><button data-act="hand"><kbd>4</kbd>伸手</button>
+</div>
+<button id="halt" aria-pressed="false">示停 · 空格</button>
+</div>
+<div class="result" role="status" aria-live="polite" aria-atomic="true">
+<div class="resultHead"><b id="source">互动记录</b><span id="speed"></span></div>
+<div id="result">走近迎宾员，或选择一个情境开始体验。</div>
+</div>
+</div>
+<aside class="sidebar" aria-label="体验方式">
+<section class="picker">
+<h2><label for="scene">情境互动</label><span class="minor">30 种</span></h2>
+<p>选一个情境，让千问决定如何回应。</p>
+<select id="scene" aria-describedby="situation"></select>
+<div id="situation"></div>
+<button id="ask" class="primary">请千问选回应</button>
+</section>
+<section class="picker">
+<h2><label for="motion">动作试演</label><span class="minor">30 种</span></h2>
+<p>直接指定迎宾员的动作，跳过千问选择。</p>
+<select id="motion"></select><button id="preview">试演</button>
+</section>
+<section class="picker">
+<h2>头显与模拟</h2>
+<button id="enter" class="mint" disabled>进入 VR · PICO 4 Pro</button>
+<small role="status" id="xrstatus">正在检查 WebXR 支持</small>
+<div class="buttonLine"><select id="kind" aria-label="模拟头显和双手的轨迹">
+<option value="wave">挥手</option><option value="welcome">张臂</option><option value="bow">鞠躬</option><option value="hand">右手前伸</option><option value="halt">交叉暂停</option><option value="approach">走近</option><option value="idle">静止</option>
+</select><button id="replay">模拟三点追踪</button></div>
+</section>
+</aside>
+</div>
+<footer><span>WASD 或方向键移动　·　拖动旋转视角　·　走到正面 3.6 米内，用 1–4 做手势</span><div class="legend"><span>玩家</span><span>迎宾员</span></div></footer>
+</main>
+<script>
+(()=>{'use strict'
+/*BUILD*/
+})()
+</script>
+</body>
+</html>

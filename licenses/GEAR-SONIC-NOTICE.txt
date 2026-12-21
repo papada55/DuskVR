@@ -1,0 +1,7 @@
+NVIDIA GEAR-SONIC  ·  low_latency/model_decoder.onnx
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License.
+
+https://huggingface.co/nvidia/GEAR-SONIC/tree/6733128a3d8a523b1418b06bca3cdf61c8b0987f
+SHA-256  c4ac2e74045e7cbfb568f15e6bf47ea7ce023df7a94322af50be223e0a628bab
+
+See GEAR-SONIC-LICENSE.txt for the full text.

@@ -1,0 +1,1093 @@
+{
+ "wheels": [
+  {
+   "name": "Jinja2",
+   "version": "3.1.6",
+   "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+   "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+   "size": 134899,
+   "filename": "jinja2-3.1.6-py3-none-any.whl"
+  },
+  {
+   "name": "MarkupSafe",
+   "version": "3.0.3",
+   "url": "https://files.pythonhosted.org/packages/af/cd/ce6e848bbf2c32314c9b237839119c5a564a59725b53157c856e90937b7a/markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "f42d0984e947b8adf7dd6dde396e720934d12c506ce84eea8476409563607591",
+   "size": 20681,
+   "filename": "markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "PyYAML",
+   "version": "6.0.3",
+   "url": "https://files.pythonhosted.org/packages/7a/1e/7acc4f0e74c4b3d9531e24739e0ab832a5edf40e64fbae1a9c01941cabd7/pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "9c7708761fccb9397fe64bbc0395abcae8c4bf7b0eac081e12b809bf47700d0b",
+   "size": 770293,
+   "filename": "pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "Pygments",
+   "version": "2.21.0",
+   "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+   "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+   "size": 1250147,
+   "filename": "pygments-2.21.0-py3-none-any.whl"
+  },
+  {
+   "name": "accelerate",
+   "version": "1.15.0",
+   "url": "https://files.pythonhosted.org/packages/8a/4c/34f0450479d01195027260da68d8a3880683f1640c3ca5adf64acb3185f1/accelerate-1.15.0-py3-none-any.whl",
+   "sha256": "97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec",
+   "size": 394295,
+   "filename": "accelerate-1.15.0-py3-none-any.whl"
+  },
+  {
+   "name": "annotated-doc",
+   "version": "0.0.5",
+   "url": "https://files.pythonhosted.org/packages/3e/30/e900b21425a860e195f32e37657aa1f7c7f2b1bfb26f03ca209b90933c06/annotated_doc-0.0.5-py3-none-any.whl",
+   "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101",
+   "size": 5302,
+   "filename": "annotated_doc-0.0.5-py3-none-any.whl"
+  },
+  {
+   "name": "anyio",
+   "version": "4.15.1",
+   "url": "https://files.pythonhosted.org/packages/12/b8/4bd346e22b28902df4d651910f5242c28d84e4a5c2435ca5c3f797ed7e2e/anyio-4.15.1-py3-none-any.whl",
+   "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101",
+   "size": 132079,
+   "filename": "anyio-4.15.1-py3-none-any.whl"
+  },
+  {
+   "name": "click",
+   "version": "8.5.0",
+   "url": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+   "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+   "size": 125251,
+   "filename": "click-8.5.0-py3-none-any.whl"
+  },
+  {
+   "name": "cuda-bindings",
+   "version": "13.3.1",
+   "url": "https://files.pythonhosted.org/packages/a8/1f/5ef51f5fbaa5d4d3201bb3d7555af028ec1aa4416275ccbf73c9e34e3d2d/cuda_bindings-13.3.1-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "9851b0caa8bfd3bc6fa054eaf57bea7c8e9c3a62db2d2621224677f49f3c53d0",
+   "size": 6675244,
+   "filename": "cuda_bindings-13.3.1-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "cuda-pathfinder",
+   "version": "1.6.0",
+   "url": "https://files.pythonhosted.org/packages/fc/b4/d088047afe39827556df21118cac9ffd20cc3f968c99a7681494d1eb333c/cuda_pathfinder-1.6.0-py3-none-any.whl",
+   "sha256": "1503af579d8379c24bdd65528379bc57039b0455be9f5f9686cf8e473a1fce51",
+   "size": 54591,
+   "filename": "cuda_pathfinder-1.6.0-py3-none-any.whl"
+  },
+  {
+   "name": "cuda-toolkit",
+   "version": "13.0.3.0",
+   "url": "https://files.pythonhosted.org/packages/d1/c7/a79086a62c98befcdb8349656c6f114e2db3b8b2422f6e25c97a7f2a9a3c/cuda_toolkit-13.0.3.0-py2.py3-none-any.whl",
+   "sha256": "d693caaa261214ddd7dbb60d68e71cbed884e68c2be7509778f3051da0b91c3f",
+   "size": 2512,
+   "filename": "cuda_toolkit-13.0.3.0-py2.py3-none-any.whl"
+  },
+  {
+   "name": "exceptiongroup",
+   "version": "1.3.1",
+   "url": "https://files.pythonhosted.org/packages/8a/0e/97c33bf5009bdbac74fd2beace167cab3f978feb69cc36f1ef79360d6c4e/exceptiongroup-1.3.1-py3-none-any.whl",
+   "sha256": "a7a39a3bd276781e98394987d3a5701d0c4edffb633bb7a5144577f82c773598",
+   "size": 16740,
+   "filename": "exceptiongroup-1.3.1-py3-none-any.whl"
+  },
+  {
+   "name": "filelock",
+   "version": "3.32.3",
+   "url": "https://files.pythonhosted.org/packages/a7/8e/50f46a9c0ce8d2861a394c1347caae037ea0431d2f67d7feb151cbc4649a/filelock-3.32.3-py3-none-any.whl",
+   "sha256": "7f0ca4bcc0e181c60dbbd8aa9ab5b120ebb99e4e064e83636340056f833a1f09",
+   "size": 98901,
+   "filename": "filelock-3.32.3-py3-none-any.whl"
+  },
+  {
+   "name": "fsspec",
+   "version": "2026.7.0",
+   "url": "https://files.pythonhosted.org/packages/fd/3c/6a2bf344106328fd04963664a60b9bb6496fc25df8e962fcdc1367285fb9/fsspec-2026.7.0-py3-none-any.whl",
+   "sha256": "b57ddbafedfaef7018c1ecab32aa200a9d7ca26b77965f64e48b70061249d279",
+   "size": 206583,
+   "filename": "fsspec-2026.7.0-py3-none-any.whl"
+  },
+  {
+   "name": "h11",
+   "version": "0.16.0",
+   "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+   "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+   "size": 37515,
+   "filename": "h11-0.16.0-py3-none-any.whl"
+  },
+  {
+   "name": "hf-xet",
+   "version": "1.7.0",
+   "url": "https://files.pythonhosted.org/packages/a3/4c/2bf3b66c215d409655f28de1622393dde04c9461280d48c7924bb3b2decd/hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "sha256": "2814a6e999d13464c4d679b788cc5d784eb5a4edfc638a31f10e9a11ab531ef8",
+   "size": 4212180,
+   "filename": "hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+   "name": "httpcore",
+   "version": "1.0.9",
+   "url": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+   "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+   "size": 78784,
+   "filename": "httpcore-1.0.9-py3-none-any.whl"
+  },
+  {
+   "name": "httpx",
+   "version": "0.28.1",
+   "url": "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl",
+   "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+   "size": 73517,
+   "filename": "httpx-0.28.1-py3-none-any.whl"
+  },
+  {
+   "name": "huggingface_hub",
+   "version": "1.33.0",
+   "url": "https://files.pythonhosted.org/packages/fc/16/963096d224b80909432dc16561a615fd33d2d13beef3ce4c63fa25e40867/huggingface_hub-1.33.0-py3-none-any.whl",
+   "sha256": "04e434b06e100eddbce9a6e817d72693a7884b10a79bd67ab48080d5c07eb899",
+   "size": 846435,
+   "filename": "huggingface_hub-1.33.0-py3-none-any.whl"
+  },
+  {
+   "name": "idna",
+   "version": "3.20",
+   "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+   "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+   "size": 69583,
+   "filename": "idna-3.20-py3-none-any.whl"
+  },
+  {
+   "name": "markdown-it-py",
+   "version": "4.2.0",
+   "url": "https://files.pythonhosted.org/packages/b3/81/4da04ced5a082363ecfa159c010d200ecbd959ae410c10c0264a38cac0f5/markdown_it_py-4.2.0-py3-none-any.whl",
+   "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+   "size": 91687,
+   "filename": "markdown_it_py-4.2.0-py3-none-any.whl"
+  },
+  {
+   "name": "mdurl",
+   "version": "0.1.2",
+   "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+   "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+   "size": 9979,
+   "filename": "mdurl-0.1.2-py3-none-any.whl"
+  },
+  {
+   "name": "mpmath",
+   "version": "1.3.0",
+   "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+   "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+   "size": 536198,
+   "filename": "mpmath-1.3.0-py3-none-any.whl"
+  },
+  {
+   "name": "networkx",
+   "version": "3.4.2",
+   "url": "https://files.pythonhosted.org/packages/b9/54/dd730b32ea14ea797530a4479b2ed46a6fb250f682a9cfb997e968bf0261/networkx-3.4.2-py3-none-any.whl",
+   "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f",
+   "size": 1723263,
+   "filename": "networkx-3.4.2-py3-none-any.whl"
+  },
+  {
+   "name": "nvidia-cublas",
+   "version": "13.1.1.3",
+   "url": "https://files.pythonhosted.org/packages/3b/cd/154ca20c38269e05eff77c1464e6c1da89f50a6390b565e9d82e06bc11e1/nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl",
+   "sha256": "37936a16db8fe4ac1f065c2139360608a543a09275cb1a1af612e08cfa065436",
+   "size": 423138758,
+   "filename": "nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cuda-cupti",
+   "version": "13.0.85",
+   "url": "https://files.pythonhosted.org/packages/33/6d/737d164b4837a9bbd202f5ae3078975f0525a55730fe871d8ed4e3b952b0/nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl",
+   "sha256": "4eb01c08e859bf924d222250d2e8f8b8ff6d3db4721288cf35d14252a4d933c8",
+   "size": 10715597,
+   "filename": "nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cuda-nvrtc",
+   "version": "13.0.88",
+   "url": "https://files.pythonhosted.org/packages/c3/68/483a78f5e8f31b08fb1bb671559968c0ca3a065ac7acabfc7cee55214fd6/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+   "sha256": "ad9b6d2ead2435f11cbb6868809d2adeeee302e9bb94bcf0539c7a40d80e8575",
+   "size": 90215200,
+   "filename": "nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cuda-runtime",
+   "version": "13.0.96",
+   "url": "https://files.pythonhosted.org/packages/2e/24/d1558f3b68b1d26e706813b1d10aa1d785e4698c425af8db8edc3dced472/nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "sha256": "7f82250d7782aa23b6cfe765ecc7db554bd3c2870c43f3d1821f1d18aebf0548",
+   "size": 2243632,
+   "filename": "nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cudnn-cu13",
+   "version": "9.20.0.48",
+   "url": "https://files.pythonhosted.org/packages/6e/5e/edb9c0ae051602c3ccaffe424256463636d639e27d7f302dde9975ef9e7a/nvidia_cudnn_cu13-9.20.0.48-py3-none-manylinux_2_27_x86_64.whl",
+   "sha256": "0c45dd8eeb50b603f07995b1b300c62ffe6a1980482b82b3bcf94a4ca9d49304",
+   "size": 366173588,
+   "filename": "nvidia_cudnn_cu13-9.20.0.48-py3-none-manylinux_2_27_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cufft",
+   "version": "12.0.0.61",
+   "url": "https://files.pythonhosted.org/packages/a8/2f/7b57e29836ea8714f81e9898409196f47d772d5ddedddf1592eadb8ab743/nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "sha256": "6c44f692dce8fd5ffd3e3df134b6cdb9c2f72d99cf40b62c32dde45eea9ddad3",
+   "size": 214085489,
+   "filename": "nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cufile",
+   "version": "1.15.1.6",
+   "url": "https://files.pythonhosted.org/packages/3f/70/4f193de89a48b71714e74602ee14d04e4019ad36a5a9f20c425776e72cd6/nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "sha256": "08a3ecefae5a01c7f5117351c64f17c7c62efa5fffdbe24fc7d298da19cd0b44",
+   "size": 1223672,
+   "filename": "nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+   "name": "nvidia-curand",
+   "version": "10.4.0.35",
+   "url": "https://files.pythonhosted.org/packages/a5/9f/be0a41ca4a4917abf5cb9ae0daff1a6060cc5de950aec0396de9f3b52bc5/nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl",
+   "sha256": "1aee33a5da6e1db083fe2b90082def8915f30f3248d5896bcec36a579d941bfc",
+   "size": 59544258,
+   "filename": "nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cusolver",
+   "version": "12.0.4.66",
+   "url": "https://files.pythonhosted.org/packages/5f/67/cba3777620cdacb99102da4042883709c41c709f4b6323c10781a9c3aa34/nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl",
+   "sha256": "0a759da5dea5c0ea10fd307de75cdeb59e7ea4fcb8add0924859b944babf1112",
+   "size": 200941980,
+   "filename": "nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cusparse",
+   "version": "12.6.3.3",
+   "url": "https://files.pythonhosted.org/packages/fa/18/623c77619c31d62efd55302939756966f3ecc8d724a14dab2b75f1508850/nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "sha256": "2b3c89c88d01ee0e477cb7f82ef60a11a4bcd57b6b87c33f789350b59759360b",
+   "size": 145942937,
+   "filename": "nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+   "name": "nvidia-cusparselt-cu13",
+   "version": "0.8.1",
+   "url": "https://files.pythonhosted.org/packages/34/7d/2661f2fb3ac4302f3a246f5fc030213ac60c1fe0bce84f9783dbd831dbb7/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl",
+   "sha256": "786ce87568c303fadb5afcc7102d454cd3040d75f6f8626f5db460d1871f4dd0",
+   "size": 170148586,
+   "filename": "nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl"
+  },
+  {
+   "name": "nvidia-nccl-cu13",
+   "version": "2.29.7",
+   "url": "https://files.pythonhosted.org/packages/67/f4/58e4e91b6919367c7aafb8e36fce9aad1a3047e536bf7e2fd560927d3a4c/nvidia_nccl_cu13-2.29.7-py3-none-manylinux_2_18_x86_64.whl",
+   "sha256": "edd81538446786ec3b73972543e53bb43bcaf0bfc8ef76cb679fcc390ffe136d",
+   "size": 205976000,
+   "filename": "nvidia_nccl_cu13-2.29.7-py3-none-manylinux_2_18_x86_64.whl"
+  },
+  {
+   "name": "nvidia-nvjitlink",
+   "version": "13.3.33",
+   "url": "https://files.pythonhosted.org/packages/f0/ee/580ca6f29dcab0221db8706badca1bbbb084f1975c4d4e83329c3a7e31f0/nvidia_nvjitlink-13.3.33-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+   "sha256": "26a6de7fb4c8fdaa7703d3dad720d6d427ddfea5c48a528fd97c11733ad830e5",
+   "size": 40742423,
+   "filename": "nvidia_nvjitlink-13.3.33-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl"
+  },
+  {
+   "name": "nvidia-nvshmem-cu13",
+   "version": "3.4.5",
+   "url": "https://files.pythonhosted.org/packages/3c/35/a9bf80a609e74e3b000fef598933235c908fcefcef9026042b8e6dfde2a9/nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "sha256": "290f0a2ee94c9f3687a02502f3b9299a9f9fe826e6d0287ee18482e78d495b80",
+   "size": 60412546,
+   "filename": "nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+   "name": "nvidia-nvtx",
+   "version": "13.0.85",
+   "url": "https://files.pythonhosted.org/packages/c2/f3/d86c845465a2723ad7e1e5c36dcd75ddb82898b3f53be47ebd429fb2fa5d/nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl",
+   "sha256": "4936d1d6780fbe68db454f5e72a42ff64d1fd6397df9f363ae786930fd5c1cd4",
+   "size": 148047,
+   "filename": "nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl"
+  },
+  {
+   "name": "psutil",
+   "version": "7.2.2",
+   "url": "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+   "size": 155560,
+   "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "regex",
+   "version": "2026.9.29",
+   "url": "https://files.pythonhosted.org/packages/ec/99/eae371ca63f7ea1f1eac025021527adb57ce3a4b67ff608b896fd31ea447/regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "4fb41211d2333eb930a51e0546a65999761cf1f572a4da56ef9b8a62966c06f2",
+   "size": 797643,
+   "filename": "regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "rich",
+   "version": "15.0.0",
+   "url": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+   "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+   "size": 310654,
+   "filename": "rich-15.0.0-py3-none-any.whl"
+  },
+  {
+   "name": "safetensors",
+   "version": "0.8.0",
+   "url": "https://files.pythonhosted.org/packages/28/50/f203ff3a3ddfe19308efc83c5a3a29ed02bf786732ec35e68bf9162f3365/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774",
+   "size": 516040,
+   "filename": "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  {
+   "name": "shellingham",
+   "version": "1.5.4",
+   "url": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+   "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+   "size": 9755,
+   "filename": "shellingham-1.5.4-py2.py3-none-any.whl"
+  },
+  {
+   "name": "sympy",
+   "version": "1.14.0",
+   "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+   "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+   "size": 6299353,
+   "filename": "sympy-1.14.0-py3-none-any.whl"
+  },
+  {
+   "name": "tokenizers",
+   "version": "0.22.2",
+   "url": "https://files.pythonhosted.org/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+   "size": 3274982,
+   "filename": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  {
+   "name": "tomli",
+   "version": "2.5.0",
+   "url": "https://files.pythonhosted.org/packages/60/3f/3e3f8fd0919249b0200c80fbc4f9a1e70be19f9883da71dfb7f8b9ab8aca/tomli-2.5.0-py3-none-any.whl",
+   "sha256": "32a7b79ac57a2e83670ce329ccf675798bc5a2094783a63676866b70503f2e2b",
+   "size": 14765,
+   "filename": "tomli-2.5.0-py3-none-any.whl"
+  },
+  {
+   "name": "torch",
+   "version": "2.13.0+cu130",
+   "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.13.0%2Bcu130-cp310-cp310-manylinux_2_28_x86_64.whl",
+   "sha256": "83767298109148f10de124287b392bc58d74f9938e9430f26f9fd669efb8af9c",
+   "size": 526432182,
+   "filename": "torch-2.13.0+cu130-cp310-cp310-manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "tqdm",
+   "version": "4.70.1",
+   "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+   "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+   "size": 80199,
+   "filename": "tqdm-4.70.1-py3-none-any.whl"
+  },
+  {
+   "name": "triton",
+   "version": "3.7.1",
+   "url": "https://files.pythonhosted.org/packages/15/76/c79c34311625227a288df3e483fc5cdf3d596624cbd4b4758c4cbdc14af3/triton-3.7.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "ee89fbf782ec2ad50391dd1cf26cbea4f4467154c37f4773026da8fc31c0f58e",
+   "size": 197596267,
+   "filename": "triton-3.7.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "typer",
+   "version": "0.27.3",
+   "url": "https://files.pythonhosted.org/packages/07/ea/2e31b67051e91a133189e9c000c222502ddc6969856416de0d095de4c0b0/typer-0.27.3-py3-none-any.whl",
+   "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff",
+   "size": 123312,
+   "filename": "typer-0.27.3-py3-none-any.whl"
+  },
+  {
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+   "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+   "size": 45571,
+   "filename": "typing_extensions-4.16.0-py3-none-any.whl"
+  },
+  {
+   "name": "certifi",
+   "version": "2026.10.23",
+   "url": "https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl",
+   "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+   "size": 135082,
+   "filename": "certifi-2026.10.23-py3-none-any.whl"
+  },
+  {
+   "name": "numpy",
+   "version": "2.2.6",
+   "url": "https://files.pythonhosted.org/packages/b4/63/3de6a34ad7ad6646ac7d2f55ebc6ad439dbbf9c4370017c50cf403fb19b5/numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "sha256": "fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915",
+   "size": 16801050,
+   "filename": "numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  {
+   "name": "packaging",
+   "version": "26.3",
+   "url": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+   "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+   "size": 129956,
+   "filename": "packaging-26.3-py3-none-any.whl"
+  },
+  {
+   "name": "pillow",
+   "version": "12.3.0",
+   "url": "https://files.pythonhosted.org/packages/4e/89/36f4cd76cf4baf05c50ababb976249153f18c959171c7f6ba09a6f217260/pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "f0606c8bf2cdefea14a43530f7657cbbb7ecf1c4222512492ef4a4434a9501ec",
+   "size": 6925605,
+   "filename": "pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "setuptools",
+   "version": "79.0.1",
+   "url": "https://files.pythonhosted.org/packages/0d/6d/b4752b044bf94cb802d88a888dc7d288baaf77d7910b7dedda74b5ceea0c/setuptools-79.0.1-py3-none-any.whl",
+   "sha256": "e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51",
+   "size": 1256281,
+   "filename": "setuptools-79.0.1-py3-none-any.whl"
+  },
+  {
+   "name": "torchvision",
+   "version": "0.28.0+cu130",
+   "url": "https://download-r2.pytorch.org/whl/cu130/torchvision-0.28.0%2Bcu130-cp310-cp310-manylinux_2_28_x86_64.whl",
+   "sha256": "19c2d18bbc8c3b1a666f0d41f91d8f624f912faffad421371061dddda52ba8ea",
+   "size": 7669482,
+   "filename": "torchvision-0.28.0+cu130-cp310-cp310-manylinux_2_28_x86_64.whl"
+  },
+  {
+   "name": "transformers",
+   "version": "5.3.0",
+   "url": "https://files.pythonhosted.org/packages/b8/88/ae8320064e32679a5429a2c9ebbc05c2bf32cefb6e076f9b07f6d685a9b4/transformers-5.3.0-py3-none-any.whl",
+   "sha256": "50ac8c89c3c7033444fb3f9f53138096b997ebb70d4b5e50a2e810bf12d3d29a",
+   "size": 10661827,
+   "filename": "transformers-5.3.0-py3-none-any.whl"
+  },
+  {
+   "name": "absl-py",
+   "version": "2.5.1",
+   "filename": "absl_py-2.5.1-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl",
+   "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8",
+   "size": 137673
+  },
+  {
+   "name": "coloredlogs",
+   "version": "15.0.1",
+   "filename": "coloredlogs-15.0.1-py2.py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/a7/06/3d6badcf13db419e25b07041d9c7b4a2c331d3f4e7134445ec5df57714cd/coloredlogs-15.0.1-py2.py3-none-any.whl",
+   "sha256": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+   "size": 46018
+  },
+  {
+   "name": "etils",
+   "version": "1.13.0",
+   "filename": "etils-1.13.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/e7/98/87b5946356095738cb90a6df7b35ff69ac5750f6e783d5fbcc5cb3b6cbd7/etils-1.13.0-py3-none-any.whl",
+   "sha256": "d9cd4f40fbe77ad6613b7348a18132cc511237b6c076dbb89105c0b520a4c6bb",
+   "size": 170603
+  },
+  {
+   "name": "flatbuffers",
+   "version": "25.12.19",
+   "filename": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl",
+   "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4",
+   "size": 26661
+  },
+  {
+   "name": "glfw",
+   "version": "2.11.0",
+   "filename": "glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/cc/b2/ee7afd7e84bc1a8a490710c3c0a7ad472b57f17909549dc7400d17f19c8b/glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl",
+   "sha256": "76484fae4a4ef0f778a05e02422ecbe6960ae23039087fe2e0ad9742ab8c7bbe",
+   "size": 248539
+  },
+  {
+   "name": "humanfriendly",
+   "version": "10.0",
+   "filename": "humanfriendly-10.0-py2.py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/f0/0f/310fb31e39e2d734ccaa2c0fb981ee41f7bd5056ce9bc29b2248bd569169/humanfriendly-10.0-py2.py3-none-any.whl",
+   "sha256": "1697e1a8a8f550fd43c2865cd84542fc175a61dcb779b6fee18cf6b6ccba1477",
+   "size": 86794
+  },
+  {
+   "name": "importlib_resources",
+   "version": "7.1.0",
+   "filename": "importlib_resources-7.1.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/8a/db/55a262f3606bebcae07cc14095338471ad7c0bbcaa37707e6f0ee49725b7/importlib_resources-7.1.0-py3-none-any.whl",
+   "sha256": "1bd7b48b4088eddb2cd16382150bb515af0bd2c70128194392725f82ad2c96a1",
+   "size": 37232
+  },
+  {
+   "name": "mujoco",
+   "version": "3.3.7",
+   "filename": "mujoco-3.3.7-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/3e/59/d22fef0352a7e7a8e79f5580611a62015c47a37838fa7ae887caba81df92/mujoco-3.3.7-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "771923e71faa19749fed8dae1329b70b77d1cd9cef699d0e0ad984e00ee05c0a",
+   "size": 6767743
+  },
+  {
+   "name": "onnxruntime",
+   "version": "1.22.1",
+   "filename": "onnxruntime-1.22.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/84/57/901eddbfb59ac4d008822b236450d5765cafcd450c787019416f8d3baf11/onnxruntime-1.22.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "sha256": "bddc75868bcf6f9ed76858a632f65f7b1846bdcefc6d637b1e359c2c68609964",
+   "size": 16459905
+  },
+  {
+   "name": "protobuf",
+   "version": "7.36.2",
+   "filename": "protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/db/f3/3996583dd2906297a637af12114deddf7658af6e683fedb83be061983fb5/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+   "sha256": "89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2",
+   "size": 343223
+  },
+  {
+   "name": "PyOpenGL",
+   "version": "3.1.10",
+   "filename": "pyopengl-3.1.10-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/de/e4/1ba6f44e491c4eece978685230dde56b14d51a0365bc1b774ddaa94d14cd/pyopengl-3.1.10-py3-none-any.whl",
+   "sha256": "794a943daced39300879e4e47bd94525280685f42dbb5a998d336cfff151d74f",
+   "size": 3194996
+  },
+  {
+   "name": "scipy",
+   "version": "1.15.3",
+   "filename": "scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/8e/6d/41991e503e51fc1134502694c5fa7a1671501a17ffa12716a4a9151af3df/scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "sha256": "9e2abc762b0811e09a0d3258abee2d98e0c703eee49464ce0069590846f31d40",
+   "size": 37662964
+  },
+  {
+   "name": "zipp",
+   "version": "4.1.2",
+   "filename": "zipp-4.1.2-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/b8/44/7bd2007260da11cccca29ba2d4c345f1287aa663db38ee7cefeabf6386a5/zipp-4.1.2-py3-none-any.whl",
+   "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d",
+   "size": 10581
+  }
+ ],
+ "model": [
+  {
+   "name": "chat_template.jinja",
+   "filename": "chat_template.jinja",
+   "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "size": 7756,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/chat_template.jinja"
+  },
+  {
+   "name": "config.json",
+   "filename": "config.json",
+   "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "size": 3161,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/config.json"
+  },
+  {
+   "name": "merges.txt",
+   "filename": "merges.txt",
+   "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+   "size": 3353259,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/merges.txt"
+  },
+  {
+   "name": "model.safetensors-00001-of-00002.safetensors",
+   "filename": "model.safetensors-00001-of-00002.safetensors",
+   "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+   "size": 5329398688,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/model.safetensors-00001-of-00002.safetensors"
+  },
+  {
+   "name": "model.safetensors-00002-of-00002.safetensors",
+   "filename": "model.safetensors-00002-of-00002.safetensors",
+   "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+   "size": 3990429408,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/model.safetensors-00002-of-00002.safetensors"
+  },
+  {
+   "name": "model.safetensors.index.json",
+   "filename": "model.safetensors.index.json",
+   "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+   "size": 76196,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/model.safetensors.index.json"
+  },
+  {
+   "name": "preprocessor_config.json",
+   "filename": "preprocessor_config.json",
+   "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "size": 390,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/preprocessor_config.json"
+  },
+  {
+   "name": "tokenizer.json",
+   "filename": "tokenizer.json",
+   "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+   "size": 12807982,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/tokenizer.json"
+  },
+  {
+   "name": "tokenizer_config.json",
+   "filename": "tokenizer_config.json",
+   "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+   "size": 16710,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/tokenizer_config.json"
+  },
+  {
+   "name": "video_preprocessor_config.json",
+   "filename": "video_preprocessor_config.json",
+   "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+   "size": 385,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/video_preprocessor_config.json"
+  },
+  {
+   "name": "vocab.json",
+   "filename": "vocab.json",
+   "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+   "size": 6722759,
+   "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/02e1cd006a40181ef9545b256b3642b8ee559e94/vocab.json"
+  },
+  {
+   "name": "GEAR-SONIC",
+   "version": "6733128a3d8a523b1418b06bca3cdf61c8b0987f",
+   "url": "https://huggingface.co/nvidia/GEAR-SONIC/resolve/6733128a3d8a523b1418b06bca3cdf61c8b0987f/low_latency/model_decoder.onnx",
+   "sha256": "c4ac2e74045e7cbfb568f15e6bf47ea7ce023df7a94322af50be223e0a628bab",
+   "size": 149763762,
+   "filename": "model_decoder.onnx"
+  }
+ ],
+ "graphics": [
+  {
+   "name": "SOMA77",
+   "version": "e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954",
+   "url": "https://raw.githubusercontent.com/nv-tlabs/kimodo/e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954/kimodo/assets/skeletons/somaskel77/skin_standard.npz",
+   "sha256": "90ee2cdf50f168382a7dd7e9c88b118298aba0aca4b72022080c89c4bab0ceb2",
+   "size": 531434,
+   "filename": "skin_standard.npz"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://raw.githubusercontent.com/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/g1_29dof_with_hand.xml",
+   "sha256": "58c82f77753db54f8a6ca0a8e020e142b015d8587db6cfc442f9a75f2bc444c6",
+   "size": 54754,
+   "filename": "g1_29dof_with_hand.xml"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://raw.githubusercontent.com/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/scene_43dof.xml",
+   "sha256": "274e7b3755dc1eedcf210af54d1c97749f31457d77ae2c499ec234e804065b21",
+   "size": 1130,
+   "filename": "scene_43dof.xml"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/head_link.STL",
+   "sha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+   "size": 932784,
+   "filename": "meshes/head_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_ankle_pitch_link.STL",
+   "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+   "size": 71184,
+   "filename": "meshes/left_ankle_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_ankle_roll_link.STL",
+   "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+   "size": 653384,
+   "filename": "meshes/left_ankle_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_elbow_link.STL",
+   "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+   "size": 88784,
+   "filename": "meshes/left_elbow_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_index_0_link.STL",
+   "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+   "size": 475984,
+   "filename": "meshes/left_hand_index_0_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_index_1_link.STL",
+   "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+   "size": 1521784,
+   "filename": "meshes/left_hand_index_1_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_middle_0_link.STL",
+   "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+   "size": 475984,
+   "filename": "meshes/left_hand_middle_0_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_middle_1_link.STL",
+   "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+   "size": 1521784,
+   "filename": "meshes/left_hand_middle_1_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_palm_link.STL",
+   "sha256": "23a486b75bd78a9bf03cec25d84d87f97f3dae038cf21a743b6d469b337e4004",
+   "size": 2140184,
+   "filename": "meshes/left_hand_palm_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_thumb_0_link.STL",
+   "sha256": "a90c721661c0622685488a3c74d1e122c7da89242d3a1daef75edb83422d05e0",
+   "size": 8884,
+   "filename": "meshes/left_hand_thumb_0_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_thumb_1_link.STL",
+   "sha256": "445c54a45bc13ce36001556f66bc0f49c83cb40321205ae4d676bb2874325684",
+   "size": 475984,
+   "filename": "meshes/left_hand_thumb_1_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hand_thumb_2_link.STL",
+   "sha256": "3d8dbe5085acfc213d21aa8b0782e89cd79084e9678f3a85fc7b04a86b029db5",
+   "size": 1521784,
+   "filename": "meshes/left_hand_thumb_2_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_pitch_link.STL",
+   "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+   "size": 181684,
+   "filename": "meshes/left_hip_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_roll_link.STL",
+   "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+   "size": 192184,
+   "filename": "meshes/left_hip_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_yaw_link.STL",
+   "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+   "size": 296284,
+   "filename": "meshes/left_hip_yaw_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_knee_link.STL",
+   "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+   "size": 854884,
+   "filename": "meshes/left_knee_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_shoulder_pitch_link.STL",
+   "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+   "size": 176784,
+   "filename": "meshes/left_shoulder_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_shoulder_roll_link.STL",
+   "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+   "size": 400284,
+   "filename": "meshes/left_shoulder_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_shoulder_yaw_link.STL",
+   "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+   "size": 249184,
+   "filename": "meshes/left_shoulder_yaw_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_pitch_link.STL",
+   "sha256": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9",
+   "size": 85984,
+   "filename": "meshes/left_wrist_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_roll_link.STL",
+   "sha256": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c",
+   "size": 356184,
+   "filename": "meshes/left_wrist_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_yaw_link.STL",
+   "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b",
+   "size": 318684,
+   "filename": "meshes/left_wrist_yaw_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/logo_link.STL",
+   "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+   "size": 243384,
+   "filename": "meshes/logo_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/pelvis.STL",
+   "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+   "size": 1060884,
+   "filename": "meshes/pelvis.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/pelvis_contour_link.STL",
+   "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+   "size": 1805184,
+   "filename": "meshes/pelvis_contour_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_ankle_pitch_link.STL",
+   "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+   "size": 71184,
+   "filename": "meshes/right_ankle_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_ankle_roll_link.STL",
+   "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+   "size": 653784,
+   "filename": "meshes/right_ankle_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_elbow_link.STL",
+   "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+   "size": 88784,
+   "filename": "meshes/right_elbow_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_index_0_link.STL",
+   "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+   "size": 475984,
+   "filename": "meshes/right_hand_index_0_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_index_1_link.STL",
+   "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+   "size": 1521784,
+   "filename": "meshes/right_hand_index_1_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_middle_0_link.STL",
+   "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+   "size": 475984,
+   "filename": "meshes/right_hand_middle_0_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_middle_1_link.STL",
+   "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+   "size": 1521784,
+   "filename": "meshes/right_hand_middle_1_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_palm_link.STL",
+   "sha256": "86c0b231cc44477d64a6493e5a427ba16617a00738112dd187c652675b086fb9",
+   "size": 2140184,
+   "filename": "meshes/right_hand_palm_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_thumb_0_link.STL",
+   "sha256": "544298d0ea1088f5b276a10cc6a6a9e533efdd91594955fdc956c46211d07f83",
+   "size": 8884,
+   "filename": "meshes/right_hand_thumb_0_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_thumb_1_link.STL",
+   "sha256": "0a9a820da8dd10f298778b714f1364216e8a5976f4fd3a05689ea26327d44bf6",
+   "size": 475984,
+   "filename": "meshes/right_hand_thumb_1_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hand_thumb_2_link.STL",
+   "sha256": "3f1bfb37668e8f61801c8d25f171fa1949e08666be86c67acad7e0079937cc45",
+   "size": 1521784,
+   "filename": "meshes/right_hand_thumb_2_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_pitch_link.STL",
+   "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+   "size": 181284,
+   "filename": "meshes/right_hip_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_roll_link.STL",
+   "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+   "size": 192684,
+   "filename": "meshes/right_hip_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_yaw_link.STL",
+   "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+   "size": 296284,
+   "filename": "meshes/right_hip_yaw_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_knee_link.STL",
+   "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+   "size": 852284,
+   "filename": "meshes/right_knee_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_shoulder_pitch_link.STL",
+   "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+   "size": 176784,
+   "filename": "meshes/right_shoulder_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_shoulder_roll_link.STL",
+   "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+   "size": 401884,
+   "filename": "meshes/right_shoulder_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_shoulder_yaw_link.STL",
+   "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+   "size": 249984,
+   "filename": "meshes/right_shoulder_yaw_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_pitch_link.STL",
+   "sha256": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477",
+   "size": 79584,
+   "filename": "meshes/right_wrist_pitch_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_roll_link.STL",
+   "sha256": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f",
+   "size": 356084,
+   "filename": "meshes/right_wrist_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_yaw_link.STL",
+   "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6",
+   "size": 341484,
+   "filename": "meshes/right_wrist_yaw_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/torso_link.STL",
+   "sha256": "e96d023f0368a4e3450b86ca5d4f10227d8141156a373e7da8cb3c93266523e0",
+   "size": 2232984,
+   "filename": "meshes/torso_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/waist_roll_link.STL",
+   "sha256": "34f0aa73f41131230be4d25876c944fdf6c24d62553f199ff8b980c15e8913df",
+   "size": 24184,
+   "filename": "meshes/waist_roll_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/waist_support_link.STL",
+   "sha256": "1fae9e1bb609848a1667d32eed8d6083ae443538a306843056a2a660f1b2926a",
+   "size": 150484,
+   "filename": "meshes/waist_support_link.STL"
+  },
+  {
+   "name": "G1",
+   "version": "45c03facbf848e0c743091b7d9c17952096ff908",
+   "url": "https://media.githubusercontent.com/media/NVlabs/GR00T-WholeBodyControl/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/meshes/waist_yaw_link.STL",
+   "sha256": "2883f20e03f09b669b5b4ce10677ee6b5191c0934b584d7cbaef2d0662856ffb",
+   "size": 336284,
+   "filename": "meshes/waist_yaw_link.STL"
+  }
+ ]
+}

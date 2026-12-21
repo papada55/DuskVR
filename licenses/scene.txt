@@ -1,0 +1,3 @@
+G1 XML and referenced meshes are fetched at installation from NVIDIA GR00T-WholeBodyControl.
+https://github.com/NVlabs/GR00T-WholeBodyControl/tree/45c03facbf848e0c743091b7d9c17952096ff908/gear_sonic/data/robot_model/model_data/g1/
+Unmodified scene files. Simulation uses a 5 ms integration step. See the upstream repository for applicable terms.

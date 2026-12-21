@@ -1,0 +1,17 @@
+/dist/
+/runtime/
+/app/scene/
+/models/SONIC/
+/models/Qwen3.5-4B/*
+!/models/Qwen3.5-4B/README.md
+!/models/Qwen3.5-4B/SOURCE.txt
+!/models/Qwen3.5-4B/LICENSE
+*.pyc
+__pycache__/
+*.log
+*.part
+.env
+.ready-*
+.install.lock
+.downloads/
+安装进度.txt
