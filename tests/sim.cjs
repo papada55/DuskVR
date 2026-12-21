@@ -19,9 +19,9 @@ function request(route,init={}){
  current.row.http.push(req)
  return fetch(url,{...init,headers}).then(r=>{req.status=r.status;return r})
 }
-const {DATA,readHands,direction,xyz,Tracker,Encounter,Avatar,trackedReply,replayPose,atRest}=
+const {DATA,readHands,direction,xyz,Tracker,Encounter,Avatar,updateTracked,replayPose,atRest}=
  new Function('sessionKey','fetch','CanvasRenderingContext2D',"'use strict';\n"+source+
- '\nreturn {DATA,readHands,direction,xyz,Tracker,Encounter,Avatar,trackedReply,replayPose,atRest}')(process.env.SOMA_TOKEN,request,function(){})
+ '\nreturn {DATA,readHands,direction,xyz,Tracker,Encounter,Avatar,updateTracked,replayPose,atRest}')(process.env.SOMA_TOKEN,request,function(){})
 const scenarios=[
  ['approach','grip'],['wave','wrist'],['bow','grip'],['welcome','wrist'],['hand','grip'],
  ['wave','grip',1.25],['halt','wrist'],['neutral','grip']
@@ -89,9 +89,7 @@ async function trial(caseId,[event,mode,amplitude=1]){
    const p=readFrame(raw)
    const moved=Math.max(...['head','left','right'].map(k=>separation(p[k],ref[k])))
    if(moved>=.01)row.input10mmMs??=stamp
-   g.x=p.head[0];g.z=2.2+p.head[2];g.dist=Math.hypot(g.x,g.z)
-   g.advance(dt)
-   const observed=tr.feed(p)
+   const observed=updateTracked(g,tr,p,dt)
    if(tr.base)row.calibratedMs??=now()
    if(!tr.prev&&g.act&&g.act.cancelled==null)g.act.cancelled=g.t
    if(observed){
@@ -99,19 +97,17 @@ async function trial(caseId,[event,mode,amplitude=1]){
     row.events.push({event:observed,ms:at});row.detectedMs??=at
     row.atDetection??={head:p.head,left:p.left,right:p.right,forward:p.forward}
    }
-   trackedReply(g,observed,tr,p)
-   g.commit(!!tr.prev)
    if(g.act&&row.committedMs===null){
     row.committedMs=now()
     const h=g.history.at(-1)
     for(const key of ['id','requestId','modelMs','roundtripMs'])row[key]=h[key]
     row.commandEvent=h.event;row.label=DATA.labels[h.id]
    }
-   avatar.update(g.t,g.act,0,0,g.look,g.attention)
+   avatar.updateNPC(g)
    const ready=now()
    let delta=0
    if(g.act){
-    idle.update(g.t,null,0,0,g.look,g.attention)
+    idle.updateNPC({...g,act:null})
     const motion=keys.map(k=>separation(avatar.joints,idle.joints,3*k))
     delta=Math.max(...motion)
     assert(Number.isFinite(delta))

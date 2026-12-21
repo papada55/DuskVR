@@ -29,6 +29,7 @@ MODEL_FILES=PLAN['model']+PLAN['graphics']
 ITEMS=WHEELS+MODEL_FILES
 TOTAL=sum(i['size'] for i in ITEMS)
 MARK=SITE/'.dusk-runtime'
+# Keep the dependency stamp compatible with 3.0, keyed by the exact lock digest.
 READY=BASE/'.ready-3.0'
 TAG=digest(LOCK)
 TITLE='暮色相逢  ·  Dusk VR'
@@ -215,7 +216,7 @@ def setup():
                 with contextlib.suppress(OSError):CACHE.rmdir()
 
 def main():
-    parser=argparse.ArgumentParser(description='Dusk VR 3.0 · 一键安装，离线推理')
+    parser=argparse.ArgumentParser(description='Dusk VR 3.1 · 一键安装，离线推理')
     parser.add_argument('--install-only',action='store_true',help='仅安装文件，不启动模型')
     parser.add_argument('--no-browser',action='store_true',help='不自动打开浏览器')
     parser.add_argument('--usb',action='store_true',help='从已授权 PICO 连接')

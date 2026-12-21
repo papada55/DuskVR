@@ -38,7 +38,7 @@ function showStage(){
  if(canvas.getBoundingClientRect().bottom<canvas.clientHeight*.65)canvas.scrollIntoView({block:'center'})
 }
 function canStart(){
- return available()&&!game.stop&&!game.act&&!game.inflight&&!game.guest&&!game.pending&&!game.auto&&!replay&&game.t>=game.cool
+ return available()&&!game.stop&&!game.passing&&!game.act&&!game.inflight&&!game.guest&&!game.pending&&!game.auto&&!replay&&game.t>=game.cool
 }
 function runExample(manual){
  if(!canStart())return
@@ -48,6 +48,7 @@ function runExample(manual){
 }
 $('preview').onclick=()=>runExample(true)
 $('ask').onclick=()=>runExample(false)
+$('pass').onclick=()=>{if(available()&&!game.stop){reset();game.auto='pass';view.angle=1.12;showStage()}}
 $('go').onclick=()=>{if(available()&&!game.stop){reset();game.auto=true}}
 $('reset').onclick=reset
 $('halt').onclick=()=>{if(available())halt()}
@@ -122,16 +123,14 @@ $('replay').onclick=()=>{
 function drawReplay(dt){
  let p,event
  for(let remain=Math.min(dt,.25);remain>1e-7;remain-=1/60){
-  game.advance(Math.min(1/60,remain))
-  p=replayPose(replay.kind,game.t)
-  game.z=2.2+p.head[2];game.dist=game.z
-  event=replay.tr.feed(p)
+  const sub=Math.min(1/60,remain)
+  p=replayPose(replay.kind,game.t+sub)
+  event=updateTracked(game,replay.tr,p,sub)
+  if(game.passing)replay.seen='迎面走过'
   if(event){
    replay.seen=captions[event]||({halt:'双手交叉',resume:'已恢复'})[event]
    if(event in playerClips)game.guest=begin(playerClips[event],event,game.t,2.65)
   }
-  trackedReply(game,event,replay.tr,p)
-  game.commit(!!replay.tr.prev)
  }
  p=p||replayPose(replay.kind,game.t)
  view.draw(game)
@@ -145,8 +144,8 @@ function drawReplay(dt){
  }
  c.font='17px sans-serif';c.fillStyle='#f5f2ed';c.fillText(replay.seen?'已识别 · '+replay.seen:'圆点越大，位置越靠前',1041,232)
  c.restore()
- if(!game.act&&!game.inflight&&!game.failure)game.tip=replay.tr.note
- if(game.t>6.2&&!game.act&&!game.inflight){
+ if(!game.passing&&!game.act&&!game.inflight&&!game.failure)game.tip=replay.tr.note
+ if(game.t>6.2&&!game.passing&&!game.act&&!game.inflight){
   if(!game.failure)game.tip='模拟完成 · '+(replay.seen||'未触发动作')
   replay=null
  }
@@ -172,8 +171,14 @@ function readout(){
  if(!LIVE||closed||leaving){
   source=leaving?'正在退出':closed?'互动已结束':'尚未连接'
   text=leaving?'正在通知本机推理服务…':'请运行 Start-DuskVR，使用启动器打开的页面。'
- }else if(game.failure){source='未执行';text=game.failure}
+ }else if(game.failure&&!game.passing){source='未执行';text=game.failure}
  else if(game.stop){source='暂停互动';text='按空格恢复互动，或按 R 复位。'}
+ else if(game.passing||game.lastPass&&!game.inflight&&!game.act&&(!rec||rec.at<game.lastPass.end)){
+  const p=game.passing||game.lastPass
+  source='路径判断'
+  text=game.passing?'迎面直行　→　'+game.passState:'侧身让行完成 · 已回到原位'
+  speed=(game.passing?'横移 ':'最大横移 ')+Math.abs(game.passing?game.npcX:p.target).toFixed(2)+' m　·　最小中心间距 '+p.minGap.toFixed(2)+' m'
+ }
  else if(game.inflight){
   source=duringPreview?'手动试演':'千问决策'
   text=duringPreview?'正在生成指定动作…':'正在请求回应并等待首批动作帧…'
@@ -190,13 +195,13 @@ function readout(){
  const ready=available()
  const state=!ready?source:duringPreview?'正在生成':manual&&game.act&&!game.stop?'正在试演':game.state
  setText('state',state);setText('distance',game.dist.toFixed(2)+' m')
- const tip=game.auto&&!game.inflight&&!game.failure&&!game.act?'蓝衣玩家正走向迎宾员':game.tip
- setText('hint',!ready?source:game.failure|| (duringPreview?'正在生成指定动作…':manual&&game.act&&!game.stop?'手动试演 · '+DATA.labels[rec.id]:tip))
- setText('go',game.t>.2&&(game.dist<5.4||game.history.length)?'▶ 重新走近':'▶ 自动走近')
+ const tip=game.auto&&!game.passing&&!game.inflight&&!game.failure&&!game.act?'蓝衣玩家正走向迎宾员':game.tip
+ setText('hint',!ready?source:game.passing?game.tip:game.failure|| (duringPreview?'正在生成指定动作…':manual&&game.act&&!game.stop?'手动试演 · '+DATA.labels[rec.id]:tip))
+ setText('pass',game.passing||game.lastPass?'▶ 再走一次':'▶ 迎面走过')
  setText('halt',game.stop?'恢复 · 空格':'示停 · 空格')
  $('halt').setAttribute('aria-pressed',String(game.stop))
  $('halt').disabled=$('reset').disabled=$('quit').disabled=!ready
- $('go').disabled=!ready||game.stop
+ $('pass').disabled=$('go').disabled=!ready||game.stop
  $('enter').disabled=!ready||!xrReady||game.stop||!!game.inflight
  $('dot').classList.toggle('active',game.notice&&ready)
  for(const id of ['ask','preview','replay'])$(id).disabled=!canStart()
@@ -204,14 +209,14 @@ function readout(){
  for(const b of dirs)b.disabled=!ready||game.stop
  for(const b of gestures){
   b.classList.toggle('live',!!game.guest&&game.guest.event===b.dataset.act)
-  b.disabled=!!(!ready||game.inflight||replay||game.stop||game.guest||game.pending||game.act||game.t<game.cool)
+  b.disabled=!!(!ready||game.passing||game.inflight||replay||game.stop||game.guest||game.pending||game.act||game.t<game.cool)
  }
 }
 function tick(now){
  if(inVR){requestAnimationFrame(tick);return}
  const keys=new Set([...held,...touches.values()])
  const dt=last?(now-last)/1000:0;last=now
- if(keys.size&&replay){invalidate(game);replay=null}
+ if(keys.size&&replay){invalidate(game);replay=null;game.vx=game.vz=0}
  if(replay)drawReplay(dt)
  else{
   if(available()){

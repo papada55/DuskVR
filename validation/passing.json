@@ -1,0 +1,124 @@
+{
+  "archive": "DuskVR-3.1-Online-Ubuntu-x86_64-RTX5090.tar.xz",
+  "sha256": "07b638d0cb3455796d2c6a39d733045e0f617dbde19607c9bafa4ae51de662ee",
+  "real_headset": false,
+  "hardware_control": false,
+  "wait": 0,
+  "postflight": 0,
+  "passing": [
+    {
+      "via": "desktop",
+      "requests": 1,
+      "decision": 22,
+      "peak": 1.1,
+      "min": 1.1000003984402968,
+      "begin": 2.4627968499999997,
+      "settled": 6.4592489230000005,
+      "samples": 395
+    },
+    {
+      "via": "simulated headset",
+      "requests": 0,
+      "decision": null,
+      "peak": 1.1,
+      "min": 0.8675646575750962,
+      "begin": 2.2445550650000006,
+      "settled": 5.609876124,
+      "samples": 0
+    },
+    {
+      "via": "desktop",
+      "requests": 1,
+      "decision": 22,
+      "peak": 1.1,
+      "min": 1.1000110840984227,
+      "begin": 2.4647685049999994,
+      "settled": 6.4651670690000005,
+      "samples": 0
+    },
+    {
+      "via": "simulated headset",
+      "requests": 0,
+      "decision": null,
+      "peak": 1.1,
+      "min": 0.8690376518057735,
+      "begin": 2.249044605,
+      "settled": 5.618064021000001,
+      "samples": 0
+    }
+  ],
+  "offline": {
+    "routes": 42,
+    "network": false,
+    "desktopHz": [
+      24,
+      60,
+      72,
+      120
+    ],
+    "trackedHz": 72,
+    "completedYields": 21,
+    "minCenterGapM": 0.8694002380263406,
+    "peakShiftM": 1.1,
+    "peakYawDeg": 55.00394833255903
+  },
+  "feet": {
+    "samplesPerSide": 301,
+    "minHeight": 2.224844320153352e-05,
+    "maxHeight": 0.00018954936240334064,
+    "minKnee": 0.22546662839754752,
+    "slip": 6.99452896286067e-16,
+    "reversal": 2.8632524037940696e-15,
+    "upper": 0.5134850377591574
+  },
+  "tracked_gestures": [
+    {
+      "event": "approach",
+      "mode": "grip",
+      "id": 22,
+      "ok": true
+    },
+    {
+      "event": "wave",
+      "mode": "wrist",
+      "id": 12,
+      "ok": true
+    },
+    {
+      "event": "bow",
+      "mode": "grip",
+      "id": 1,
+      "ok": true
+    },
+    {
+      "event": "welcome",
+      "mode": "wrist",
+      "id": 6,
+      "ok": true
+    },
+    {
+      "event": "hand",
+      "mode": "grip",
+      "id": 20,
+      "ok": true
+    },
+    {
+      "event": "wave",
+      "mode": "grip",
+      "id": 12,
+      "ok": true
+    },
+    {
+      "event": "halt",
+      "mode": "wrist",
+      "id": null,
+      "ok": true
+    },
+    {
+      "event": "neutral",
+      "mode": "grip",
+      "id": null,
+      "ok": true
+    }
+  ]
+}

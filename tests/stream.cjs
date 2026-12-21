@@ -38,8 +38,8 @@ async function run(){
   for(let j=0;j<360;j++){
    g.advance(1/60);g.commit()
    if(j%4!==0)continue
-   a.update(g.t,g.act,0,0,g.look,g.attention)
-   idle.update(g.t,null,0,0,g.look,g.attention)
+   a.updateNPC(g)
+   idle.updateNPC({...g,act:null})
    assert(a.vertices.every(Number.isFinite)&&a.joints.every(Number.isFinite))
    for(const i of [6,14,42])motion=Math.max(motion,Math.hypot(...a.joints.slice(3*i,3*i+3).map((v,axis)=>v-idle.joints[i*3+axis])))
   }

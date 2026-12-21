@@ -16,12 +16,12 @@ function invalidate(g,why=''){
  if(why)g.tip=why
 }
 function startExample(g,event,manualId){
- if(g.stop||g.pipe||g.act||g.guest||g.pending||g.t<g.cool)return
+ if(g.stop||g.passing||g.pipe||g.act||g.guest||g.pending||g.t<g.cool)return
  atRest(g)
  requestAction(g,event,null,manualId)
 }
 function requestAction(g,event,pose,manual=0){
- if(!LIVE||!Object.prototype.hasOwnProperty.call(captions,event)||g.pipe||g.stop||g.act||!g.near||g.t<g.cool)return
+ if(!LIVE||g.passing||!Object.prototype.hasOwnProperty.call(captions,event)||g.pipe||g.stop||g.act||!g.near||g.t<g.cool)return
  if(manual?!validClips.includes(manual)||event!=='preview':event==='preview')return
  g.failure='';g.armed=false
  g.tip=manual?'正在生成 · '+DATA.labels[manual]:captions[event]+' · 千问正在判断'
@@ -90,7 +90,7 @@ function commitLive(g,tracked){
   if(!tracked||g.act!==q.act||g.act.cancelled!=null||g.stop)invalidate(g)
   return
  }
- if(!tracked||!g.near||g.stop||g.act||g.t<g.cool){invalidate(g,'已撤销本次回应');return}
+ if(!tracked||g.passing||!g.near||g.stop||g.act||g.t<g.cool){invalidate(g,'已撤销本次回应');return}
  if(now-q.start>=ttlMs){invalidate(g,'首帧超时，本次未执行');return}
  if(!q.received)return
  const {id,event,requestId,modelMs,mode}=q.result

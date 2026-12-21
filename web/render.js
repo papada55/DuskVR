@@ -143,7 +143,15 @@ class View{
    glow.addColorStop(0,'#ffce6faa');glow.addColorStop(1,'#ff803000')
    c.fillStyle=glow;c.fillRect(-80,-20,160,160);c.restore()
   }
-  for(let [x,z,color] of [[0,0,'#ffc78c'],[g.x,g.z,'#77ecff']]){
+  // Keep a faint marker at the original spot while the character steps aside.
+  if(g.passing){
+   const [a,b,,sc]=this.project(0,0,0)
+   c.save();c.globalAlpha=.7*Math.abs(g.npcX)/SIDE
+   c.translate(a,b);c.scale(sc,sc*(this.sp+.92*sc/this.focal))
+   c.setLineDash([.09,.065]);c.lineWidth=2/sc;c.strokeStyle='#ffd19d'
+   c.beginPath();c.arc(0,0,.454,0,7);c.stroke();c.restore()
+  }
+  for(let [x,z,color] of [[g.npcX,0,'#ffc78c'],[g.x,g.z,'#77ecff']]){
    let [a,b,,sc]=this.project(x,0,z)
    c.save();c.translate(a,b);c.scale(sc,sc*(this.sp+.92*sc/this.focal))
    for(let k=0;k<7;k++){
@@ -155,14 +163,15 @@ class View{
  }
  draw(g){
   const c=this.c,w=this.w,h=this.h
-  this.ca=Math.cos(this.angle);this.sa=Math.sin(this.angle);this.cp=Math.cos(.17);this.sp=Math.sin(.17)
-  this.cu=(g.x*this.ca-g.z*this.sa)*.5;this.cq=(g.x*this.sa+g.z*this.ca)*.5
+  const elevation=.17+.18*Math.abs(g.npcX)/SIDE
+  this.ca=Math.cos(this.angle);this.sa=Math.sin(this.angle);this.cp=Math.cos(elevation);this.sp=Math.sin(elevation)
+  this.cu=((g.x+g.npcX)*this.ca-g.z*this.sa)*.5;this.cq=((g.x+g.npcX)*this.sa+g.z*this.ca)*.5
   this.zoom=5.3+.84*g.dist+this.cq*this.cp;this.focal=1.135*w
   c.drawImage(this.sky,0,0);this.floor(g)
   this.depth.fill(-Infinity);this.rgb.fill(0)
-  this.npc.update(g.t,g.act,0,0,g.look,g.attention)
+  this.npc.updateNPC(g)
   this.player.update(g.t,g.guest,g.phase,g.walk,0,0)
-  this.actor(this.npc,0,0,0,0);this.actor(this.player,g.x,g.z,g.yaw,1)
+  this.actor(this.npc,g.npcX,0,0,0);this.actor(this.player,g.x,g.z,g.yaw,1)
   this.ctx.putImageData(this.frame,0,0);c.drawImage(this.buffer,0,0)
   if(this.showRig)for(let a of [this.npc,this.player]){
    c.lineWidth=1.6;c.strokeStyle='#93fff8';c.fillStyle='#fff5bb'
@@ -172,7 +181,7 @@ class View{
     c.beginPath();c.arc(x,y,i<15||i>=67?3:1.4,0,7);c.fill()
    }
   }
-  for(let [x,z,label,color] of [[0,0,'NPC','#ffd495'],[g.x,g.z,'YOU','#9cf4ff']]){
+  for(let [x,z,label,color] of [[g.npcX,0,'NPC','#ffd495'],[g.x,g.z,'YOU','#9cf4ff']]){
    let [a,b]=this.project(x,1.91,z)
    c.fillStyle='#1a1836cc';c.beginPath();c.roundRect(a-31,b-22,62,25,12);c.fill()
    c.fillStyle=color;c.font='bold 15px sans-serif';c.textAlign='center';c.fillText(label,a,b-4)

@@ -1,30 +1,79 @@
-/* World-space encounter. X right, Y up, Z from NPC toward the player. Units are metres. */
+/* World-space encounter. X right, Y up, Z from the NPC's home toward the player. Metres. */
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=x=>(x=clamp(x),x*x*(3-2*x)),lerp=(a,b,f)=>a+(b-a)*f
 function damp(a,b,k,dt){return lerp(a,b,1-Math.exp(-dt*k))}
 function turn(a,b,k,dt){return a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*(1-Math.exp(-k*dt))}
 const playerClips={wave:'p12',bow:'p1',welcome:'p6',hand:'p20'}
 const captions={approach:'迎面走近',wave:'挥手',bow:'鞠躬',welcome:'张开双臂',hand:'伸手邀握'}
 function begin(id,event,t,duration=3.55){return {id,event,t,duration}}
+
+// Yield to an oncoming path, independently of the latency or choice of the social model.
+// The conversational approach stops before the through-walk threshold.
+const SIDE=1.10,TURN=.96
+function passage(g,dt,tracked){
+ const {x,z,vx,vz}=g
+ let pass=g.passing
+ if(!pass){
+  const time=z/Math.max(.01,-vz),crossX=x+vx*time
+  // Stable heading first; the usual approach stops at ~2.2 m. A headset starts
+  // at 2.2 m, so a short lean, bow or the existing 40 cm gesture is insufficient.
+  const closing=z>0&&z<3.4&&vz<-.25&&-vz>.72*Math.hypot(vx,vz)
+  const conflict=closing&&Math.abs(crossX)<.94&&Math.abs(x)<1.48
+  g.oncoming=conflict?g.oncoming+dt:0
+  if(g.oncoming<.14||z>(tracked?1.64:2.12))return
+  const side=crossX>.055||(Math.abs(crossX)<=.055&&x>.10)?-1:1
+  pass=g.passing={target:side*SIDE,clear:0,start:g.t,minGap:Infinity}
+  g.sideStep={from:0,to:pass.target,u:0,duration:clamp(time*.88,.84,1.25)}
+  g.lastPass=null;g.armed=false;g.pending=null;g.approachTime=0;g.oncoming=0
+  // A compatible open-lane gesture can finish its lead-in. Other requests
+  // must not raise the arms into the path or commit late as the visitor passes.
+  if(g.inflight||g.act&&g.act.id!==22)invalidate(g)
+ }
+ const away=Math.max(0,Math.min(x,x-pass.target),Math.min(-x,pass.target-x))
+ const outside=z< -1.28||z>2.55||away>1.48
+ const reentry=(z<0&&vz>.20&&z> -2.35)||(z>=0&&vz<-.20&&z<3.15)
+ const safe=outside&&!reentry
+ if(!g.sideStep){
+  pass.clear=safe?pass.clear+dt:0
+  if(pass.clear>.4)g.sideStep={from:pass.target,to:0,u:0,duration:1.25}
+ }
+ const step=g.sideStep
+ if(!step)return
+ if(!step.to&&!safe){
+  // A visitor turned back. Retrace the exact same pose and foot contacts.
+  step.from=0;step.to=pass.target;step.u=1-step.u;pass.clear=0
+ }
+ step.u=clamp(step.u+dt/step.duration)
+ g.npcX=lerp(step.from,step.to,smooth(step.u));g.npcYaw=-g.npcX*TURN/SIDE
+ if(step.u===1){
+  g.sideStep=null
+  if(!step.to){
+   g.lastPass={...pass,end:g.t}
+   g.passing=null;g.npcX=g.npcYaw=0
+   g.tip='已回到原位 · 可按 R 复位或再次走近'
+  }
+ }
+}
 class Encounter{
  constructor(){this.reset()}
  reset(){
   invalidate(this)
   Object.assign(this,{t:0,x:0,z:5.55,vx:0,vz:0,yaw:Math.PI,look:0,attention:0,phase:0,walk:0,dist:5.55,
+   npcX:0,npcYaw:0,sideStep:null,passing:null,lastPass:null,oncoming:0,trackingPaused:false,
    approachTime:0,armed:true,far:0,stop:false,notice:false,auto:false,act:null,guest:null,pending:null,history:[],cool:0,tip:'向前走近，看看对方的反应'})
  }
  get facing(){return this.dist>0&&this.z/this.dist>.53}
- get near(){return this.facing&&this.dist<=3.6}
- get state(){return this.stop?'暂停互动':this.inflight?'千问推理中':this.failure?'未执行':this.act?'正在回应':this.pending?'观察手势':this.notice?this.armed?'注意到你':'已打招呼':'等待相遇'}
+ get near(){return this.facing&&this.dist>=1.23-1e-6&&this.dist<=3.6}
+ get passState(){return this.trackingPaused?'等待追踪':!this.sideStep?'等候通过':this.sideStep.to?'侧身让行':'正在回位'}
+ get state(){return this.stop?'暂停互动':this.passing?this.passState:this.inflight?'千问推理中':this.failure?'未执行':this.act?'正在回应':this.pending?'观察手势':this.notice?this.armed?'注意到你':'已打招呼':'等待相遇'}
  action(event){
   if(event==='halt'){
    invalidate(this)
    this.stop=!this.stop;this.auto=false;this.pending=null;this.guest=null
-   if(this.act)this.act.cancelled=this.t
-   this.armed=false;this.approachTime=0
+   this.armed=false;this.approachTime=this.oncoming=0;this.vx=this.vz=0
    this.tip=this.stop?'已示停 · 再按空格恢复互动':'已恢复 · 可以主动做手势'
    return
   }
-  if(!(event in playerClips)||this.stop)return
+  if(!(event in playerClips)||this.stop||this.passing)return
   if(!this.near){this.tip='请先走到角色正面 3.6 米内';return}
   if(this.inflight||this.act||this.guest||this.pending||this.t<this.cool){this.tip='等当前动作结束后再试';return}
   this.auto=false;this.guest=begin(playerClips[event],event,this.t,2.65)
@@ -34,39 +83,62 @@ class Encounter{
  commit(tracked=true){commitLive(this,tracked)}
  advance(dt,input={}){
   if(!(dt>0&&Number.isFinite(dt)))return
-  for(let left=Math.min(dt,.25);left>1e-7;left-=1/60)this.step(Math.min(left,1/60),input)
+  for(let left=Math.min(dt,.25);left>1e-7;left-=1/60)this.step(Math.min(left,1/60),input,left)
  }
- step(dt,input){
+ step(dt,input,left){
   this.t+=dt
-  let dx=input.x||0,dz=input.z||0
-  if(dx||dz)this.auto=false
-  if(this.auto){dz=this.z>2.32?-1:0;if(!dz)this.auto=false}
-  if(this.guest||this.stop)dx=dz=0
-  const speed=1.44/Math.max(1,Math.hypot(dx,dz))
-  this.vx=damp(this.vx,speed*dx,12,dt);this.vz=damp(this.vz,speed*dz,12,dt)
-  let x=clamp(this.x+dt*this.vx,-3.8,3.8),z=clamp(this.z+dt*this.vz,-2.5,6.2),r=Math.hypot(x,z)
-  if(r<1.23){x*=1.23/(r||1);z*=1.23/(r||1)}
-  let vx=(x-this.x)/dt,vz=(z-this.z)/dt,v=Math.hypot(vx,vz)
-  this.dist=Math.hypot(x,z);this.x=x;this.z=z
+  const tr=input.track
+  let x,z
+  this.trackingPaused=!!tr&&!tr.ready
+  if(tr){
+   // Tracked coordinates are observations, never projected onto the desktop collider.
+   x=lerp(this.x,tr.x,dt/left);z=lerp(this.z,tr.z,dt/left)
+   this.vx=tr.ready?damp(this.vx,(x-this.x)/dt,12,dt):0
+   this.vz=tr.ready?damp(this.vz,(z-this.z)/dt,12,dt):0
+  }else{
+   let dx=input.x||0,dz=input.z||0
+   if(dx||dz)this.auto=false
+   if(this.auto){dz=this.z>(this.auto==='pass'?-2:2.32)?-1:0;if(!dz)this.auto=false}
+   if(this.guest||this.stop)dx=dz=0
+   const speed=1.44/Math.max(1,Math.hypot(dx,dz))
+   this.vx=damp(this.vx,speed*dx,12,dt);this.vz=damp(this.vz,speed*dz,12,dt)
+   x=clamp(this.x+dt*this.vx,-3.8,3.8);z=clamp(this.z+dt*this.vz,-2.5,6.2)
+  }
+  const oldX=this.x,oldZ=this.z
+  this.x=x;this.z=z
+  if(!this.stop&&!this.trackingPaused&&!this.guest)passage(this,dt,!!tr)
+  else this.oncoming=0
+  if(!tr&&!this.stop){
+   const dx=x-this.npcX,r=Math.hypot(dx,z),radius=this.passing ? .80 : 1.23
+   if(r<radius){
+    x=this.npcX+(r?dx/r:0)*radius;z=(r?z/r:1)*radius
+   }
+  }
+  const vx=(x-oldX)/dt,vz=(z-oldZ)/dt,v=Math.hypot(vx,vz),rx=x-this.npcX
+  this.dist=Math.hypot(rx,z);this.x=x;this.z=z
   this.walk=damp(this.walk,clamp(v/1.4),13,dt);this.phase=(this.phase+dt*v/1.076)%1
-  const bearing=Math.atan2(x,z)
+  const bearing=Math.atan2(rx,z)
   if(this.guest||v<.1)this.yaw=turn(this.yaw,bearing+Math.PI,8,dt)
   else this.yaw=turn(this.yaw,Math.atan2(vx,vz),17,dt)
   this.notice=!this.stop&&this.facing&&this.dist<(this.notice?5.1:4.65)
-  this.look=turn(this.look,this.notice?clamp(bearing,-.87,.87):0,6,dt)
+  this.look=turn(this.look,this.notice?clamp(bearing-this.npcYaw,-.87,.87):0,6,dt)
   this.attention=damp(this.attention,+this.notice,6,dt)
-  const closing=-(vx*x+vz*z)/this.dist,miss=Math.abs(vx*z-vz*x)/Math.max(.001,v)
-  const eligible=this.facing&&this.dist<3.4&&closing>.48&&closing>.78*v&&miss<1.18&&Math.cos(this.yaw-bearing-Math.PI)>.74
+  const closing=-(vx*rx+vz*z)/Math.max(.001,this.dist),miss=Math.abs(vx*z-vz*rx)/Math.max(.001,v)
+  const eligible=!tr&&!this.passing&&this.facing&&this.dist<3.4&&closing>.48&&closing>.78*v&&miss<1.18&&Math.cos(this.yaw-bearing-Math.PI)>.74
   this.approachTime=eligible?this.approachTime+dt:0
   this.far=this.dist>4.4&&!this.stop?this.far+dt:0
-  if(this.far>.46&&!this.act&&!this.pending){this.armed=true;this.tip='向前走近，看看对方的反应'}
+  if(this.far>.46&&!this.act&&!this.pending&&!this.passing){this.armed=true;this.tip='向前走近，看看对方的反应'}
   if(this.guest&&this.t-this.guest.t>this.guest.duration)this.guest=null
   if(this.act){
-   if((this.dist>4.3||!this.facing)&&this.act.cancelled==null)this.act.cancelled=this.t
+   if((this.dist>4.3||!this.facing||(this.passing&&z<1.50))&&this.act.cancelled==null)invalidate(this)
    if(this.t-this.act.t>=this.act.duration||this.t-this.act.cancelled>.32){
     this.act=null;this.cool=this.t+.3
     if(!this.stop)this.tip='可继续做手势，或退到 4.4 米外再走近'
    }
+  }
+  if(this.passing){
+   this.passing.minGap=Math.min(this.passing.minGap,this.dist)
+   if(!this.stop)this.tip=this.trackingPaused?'恢复追踪后继续让行':this.sideStep?.to===0?'通道已清空，正在回位':'已侧身让行 · 可继续向前走'
   }
   if(this.pending&&this.t>=this.pending.at){this.reply(this.pending.event);this.pending=null}
   if(this.armed&&this.approachTime>=.23&&!this.pending&&!this.guest&&!this.stop)this.reply('approach')

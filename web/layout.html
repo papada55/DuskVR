@@ -67,7 +67,7 @@ footer{border-top:1px solid #ffffff1c;padding:14px 0;margin-top:18px;flex-wrap:w
 .legend{display:flex;gap:17px}.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#7edce9}.legend span+span:before{background:var(--gold)}
 @media(max-width:1140px){.controls{gap:9px}.gestures button{padding:8px}.tag{font-size:11px}.sidebar{padding:0 15px}.pad{grid-template-columns:repeat(3,32px)}}
 @media(max-width:1020px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;padding:0 18px}.sidebar .picker+.picker{border:0}.sidebar .picker:last-child{grid-column:1/-1;border-top:1px solid #ffffff20;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9px 20px}.picker:last-child #enter{margin:0;grid-row:2;grid-column:1}.picker:last-child #xrstatus{margin:0;grid-row:1;grid-column:2}.tag{display:none}}
-@media(max-width:700px){main{padding:0 12px 14px}.sidebar{display:block;border-radius:12px}.sidebar .picker:last-child{display:block}.sidebar .picker+.picker{border-top:1px solid #ffffff20}.picker:last-child #enter{margin-top:10px}.picker:last-child #xrstatus{margin:6px 0 12px}.brand{gap:7px}.logo{width:30px}h1{font-size:21px;letter-spacing:2px}.tools{gap:5px}.tools button{font-size:12px;padding:5px 8px}header{min-height:58px;padding:11px 0}.scene{border-radius:12px}.status,#hint{font-size:11px;padding:4px 9px}.status{top:6px;left:6px;gap:6px}.status span{font-size:12px;padding-left:7px}#hint{bottom:5px}.controls{padding:11px 0}.gestures{width:100%;order:3}.row{gap:7px}.pad{grid-template-columns:repeat(3,36px)}.pad button{min-height:32px}.gestures button,#go,#halt{padding:7px 8px;font-size:13px}.result{padding:10px 13px}#result{font-size:14px}footer{margin-top:14px}}
+@media(max-width:700px){main{padding:0 12px 14px}.sidebar{display:block;border-radius:12px}.sidebar .picker:last-child{display:block}.sidebar .picker+.picker{border-top:1px solid #ffffff20}.picker:last-child #enter{margin-top:10px}.picker:last-child #xrstatus{margin:6px 0 12px}.brand{gap:7px}.logo{width:30px}h1{font-size:21px;letter-spacing:2px}.tools{gap:5px}.tools button{font-size:12px;padding:5px 8px}header{min-height:58px;padding:11px 0}.scene{border-radius:12px}.status,#hint{font-size:11px;padding:4px 9px}.status{top:6px;left:6px;gap:6px}.status span{font-size:12px;padding-left:7px}#hint{bottom:5px}.controls{padding:11px 0}.gestures{width:100%;order:3}.row{gap:7px;flex-wrap:wrap}.pad{grid-template-columns:repeat(3,36px)}.pad button{min-height:32px}.gestures button,#go,#pass,#halt{padding:7px 8px;font-size:13px}.result{padding:10px 13px}#result{font-size:14px}footer{margin-top:14px}}
 @media(max-width:372px){.pad{grid-template-columns:repeat(3,30px)}#go,#halt{padding:6px;font-size:12px}kbd{margin-right:4px}.tools{width:100%;justify-content:space-between}}
 </style>
 </head>
@@ -89,7 +89,8 @@ footer{border-top:1px solid #ffffff1c;padding:14px 0;margin-top:18px;flex-wrap:w
 <div id="hint" aria-live="polite">正在载入角色</div>
 </div>
 <div class="controls">
-<div class="row"><button class="primary" id="go">▶ 自动走近</button>
+<div class="row"><button class="primary" id="pass">▶ 迎面走过</button>
+<button id="go">走近打招呼</button>
 <div class="pad" role="group" aria-label="移动方向"><button data-key="KeyW" aria-label="向前">↑</button><button data-key="KeyA" aria-label="向左">←</button><button data-key="KeyS" aria-label="后退">↓</button><button data-key="KeyD" aria-label="向右">→</button></div></div>
 <div class="gestures" role="group" aria-label="玩家手势">
 <button data-act="wave"><kbd>1</kbd>挥手</button><button data-act="bow"><kbd>2</kbd>鞠躬</button><button data-act="welcome"><kbd>3</kbd>张臂</button><button data-act="hand"><kbd>4</kbd>伸手</button>
@@ -119,12 +120,12 @@ footer{border-top:1px solid #ffffff1c;padding:14px 0;margin-top:18px;flex-wrap:w
 <button id="enter" class="mint" disabled>进入 VR · PICO 4 Pro</button>
 <small role="status" id="xrstatus">正在检查 WebXR 支持</small>
 <div class="buttonLine"><select id="kind" aria-label="模拟头显和双手的轨迹">
-<option value="wave">挥手</option><option value="welcome">张臂</option><option value="bow">鞠躬</option><option value="hand">右手前伸</option><option value="halt">交叉暂停</option><option value="approach">走近</option><option value="idle">静止</option>
+<option value="pass">迎面走过</option><option value="wave">挥手</option><option value="welcome">张臂</option><option value="bow">鞠躬</option><option value="hand">右手前伸</option><option value="halt">交叉暂停</option><option value="approach">走近</option><option value="idle">静止</option>
 </select><button id="replay">模拟三点追踪</button></div>
 </section>
 </aside>
 </div>
-<footer><span>WASD 或方向键移动　·　拖动旋转视角　·　走到正面 3.6 米内，用 1–4 做手势</span><div class="legend"><span>玩家</span><span>迎宾员</span></div></footer>
+<footer><span>按住 W 直行让对方侧身避让　·　WASD 移动　·　拖动旋转视角　·　近距离按 1–4 做手势</span><div class="legend"><span>玩家</span><span>迎宾员</span></div></footer>
 </main>
 <script>
 (()=>{'use strict'

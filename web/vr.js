@@ -66,6 +66,7 @@ function stageGL(gl){
  for(let i=-10;i<11;i++){
   tile(i,-10,.01,20,-.009,[.26,.27,.37]);tile(-10,i,20,.01,-.009,[.26,.27,.37])
  }
+ const groundCount=geo.length/3
  const ring=(i,r)=>[Math.cos(i*Math.PI/32)*r,-.005,Math.sin(i*Math.PI/32)*r-2.2]
  for(let i=0;i<64;i++){
   let a=ring(i,.52),b=ring(i,.54),c=ring(i+1,.54),d=ring(i+1,.52)
@@ -98,11 +99,11 @@ function stageGL(gl){
  return (layer,pose,g,p,note)=>{
   gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer)
   gl.clearColor(.39,.37,.54,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-  npc.update(g.t,g.act,0,0,g.look,g.attention);light(npc.vertices)
+  npc.updateNPC(g);light(npc.vertices)
   update(mesh,npc.vertices);update(cloth,colors)
   const arr=[p.left,p.right].filter(Boolean).flat()
   if(arr.length)update(points,new Float32Array(arr))
-  const sub=g.stop?'互动暂停':(g.inflight||g.act||g.failure)?g.tip:'挥手  ·  张臂  ·  鞠躬  ·  右手前伸    /    双手交叉暂停'
+  const sub=g.stop?'互动暂停':(g.passing||g.inflight||g.act||g.failure)?g.tip:'挥手  ·  张臂  ·  鞠躬  ·  右手前伸    /    双手交叉暂停'
   if(last!==note+sub){
    c.fillStyle='#17182d';c.fillRect(0,0,1024,192);c.textAlign='center'
    c.font='bold 46px sans-serif';c.fillStyle='#ffdbab';c.fillText(note,512,78,990)
@@ -114,10 +115,12 @@ function stageGL(gl){
    gl.viewport(vp.x,vp.y,vp.width,vp.height)
    gl.uniformMatrix4fv(eye,false,view.transform.inverse.matrix);gl.uniformMatrix4fv(proj,false,view.projectionMatrix)
    gl.uniform3f(off,0,0,0);gl.uniform1i(board,0)
-   bind(xyz,floor);bind(rgb,shade);gl.drawArrays(gl.TRIANGLES,0,geo.length/3)
+   bind(xyz,floor);bind(rgb,shade);gl.drawArrays(gl.TRIANGLES,0,groundCount)
+   gl.uniform3f(off,g.npcX,0,0);gl.drawArrays(gl.TRIANGLES,groundCount,geo.length/3-groundCount)
+   gl.uniform3f(off,0,0,0)
    if(arr.length){bind(xyz,points);bind(rgb,dots);gl.drawArrays(gl.POINTS,0,arr.length/3)}
-   gl.uniform1i(board,1);bind(xyz,panel);bind(rgb,uv);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
-   gl.uniform1i(board,0);gl.uniform3f(off,0,0,-2.2);bind(xyz,mesh);bind(rgb,cloth)
+   gl.uniform3f(off,g.npcX,0,0);gl.uniform1i(board,1);bind(xyz,panel);bind(rgb,uv);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+   gl.uniform1i(board,0);gl.uniform3f(off,g.npcX,0,-2.2);bind(xyz,mesh);bind(rgb,cloth)
    gl.drawElements(gl.TRIANGLES,F.length,gl.UNSIGNED_SHORT,0)
   }
  }
@@ -151,18 +154,14 @@ async function enterXR(status,onExit){
      space=floor.getOffsetReferenceSpace(new XRRigidTransform({x,y:0,z},{x:0,y:Math.sin(angle/2),z:0,w:Math.cos(angle/2)}))
     }
     const pose=f.getViewerPose(space)
-    if(!pose||pose.emulatedPosition){restart();return}
     const t=ms/1000,dt=last?t-last:0;last=t
+    if(!pose||pose.emulatedPosition){updateTracked(g,tr,null,dt);return}
     const p=readHands(f,space)
     p.head=xyz(pose.transform.position);p.forward=direction(pose.transform.orientation);p.t=t
     if(['left','right'].some(k=>inputs[k]&&p.source[k]&&inputs[k]!==p.source[k])){tr.reset();atRest(g)}
     Object.assign(inputs,p.source)
-    g.x=p.head[0];g.z=2.2+p.head[2];g.dist=Math.hypot(g.x,g.z)
-    g.advance(dt)
-    const event=tr.feed(p)
-    if(!tr.prev&&g.act&&g.act.cancelled==null)g.act.cancelled=g.t
-    trackedReply(g,event,tr,p);g.commit(!!tr.prev)
-    const note=!g.near?'请面向角色，保持合适距离':tr.note
+    updateTracked(g,tr,p,dt)
+    const note=g.passing&&!g.stop?g.passState:!g.near?'请面向角色，保持合适距离':tr.note
     render(layer,pose,g,p,note)
    }catch(e){status('VR 运行中断 · '+e.message);session.end().catch(()=>{})}
   }

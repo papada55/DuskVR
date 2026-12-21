@@ -2,7 +2,7 @@
 # Repack using the embedded, relocatable runtime from the published tarball.
 set -euo pipefail
 cd "$(dirname "$0")"
-name=DuskVR-3.0-Online-Ubuntu-x86_64-RTX5090.tar.xz
+name=DuskVR-3.1-Online-Ubuntu-x86_64-RTX5090.tar.xz
 out="${OUTPUT:-dist}"
 mkdir -p "$out"
 stage=$(mktemp -d "$out/.repack-XXXXXX")
@@ -11,8 +11,9 @@ mkdir -p "$root/app" "$root/models/Qwen3.5-4B"
 if [[ $# == 1 ]]; then
   cp -a "$1" "$root/runtime"
 else
-  (cd release && sha256sum --check "$name.sha256")
-  tar -xJf "release/$name" -C "$stage" DuskVR/runtime
+  runtime_archive=DuskVR-3.0-Online-Ubuntu-x86_64-RTX5090.tar.xz
+  (cd release && sha256sum --check "$runtime_archive.sha256")
+  tar -xJf "release/$runtime_archive" -C "$stage" DuskVR/runtime
 fi
 test ! -e "$root/runtime/lib/python3.10/site-packages"
 cp -a app/*.py app/lock.json app/scenes.json app/assets "$root/app/"

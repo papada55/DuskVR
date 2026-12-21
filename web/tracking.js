@@ -3,11 +3,11 @@
 class Tracker {
  constructor(){this.reset()}
  reset(){
-  this.base=null;this.prev=null;this.lock=false;this.hold={};this.samples=[]
+  this.base=null;this.reacquiring=false;this.prev=null;this.lock=false;this.hold={};this.samples=[]
   this.note='面朝角色，双手自然放低，保持一秒';this.neutral=0;this.stopped=false
  }
  clear(note){
-  this.prev=null;this.samples.length=0;this.hold={};this.neutral=0;this.lock=true
+  this.prev=null;this.reacquiring=true;this.samples.length=0;this.hold={};this.neutral=0;this.lock=true
   this.note=note;return null
  }
  feed(p){
@@ -40,7 +40,7 @@ class Tracker {
    if(Math.hypot(...first.head.map((x,k)=>x-h[k]))>.075){this.samples=[];return null}
    if(t-first.t>=.9){
     const avg=i=>this.samples.reduce((n,q)=>n+q.head[i],0)/this.samples.length
-    this.base=[avg(0),avg(1),avg(2)];this.samples=[];this.lock=false;this.note='已校准，可以开始互动'
+    this.base=[avg(0),avg(1),avg(2)];this.samples=[];this.reacquiring=false;this.lock=false;this.note='已校准，可以开始互动'
    }
    return null
   }
@@ -54,7 +54,7 @@ class Tracker {
    if(hold('reset',rest&&Math.abs(drop)<.095&&Math.abs(f[1])<.28,.42)){
     const resume=this.stopped
     this.base[0]=h[0];this.base[2]=h[2]
-    this.lock=false;this.hold={};this.samples=[];this.stopped=false;this.note='可以继续互动'
+    this.reacquiring=false;this.lock=false;this.hold={};this.samples=[];this.stopped=false;this.note='可以继续互动'
     if(resume)return 'resume'
    }
    return null
@@ -95,6 +95,10 @@ function replayPose(kind,t){
  const s=t-1.45,k=smooth(s/.42)*smooth((2.12-s)/.42)
  const head=[0,1.6,0],left=[-.23,.97,-.17],right=[.23,.97,-.17]
  let pitch=0
+ if(kind==='pass'){
+  const z=-4.3*smooth(s/3.5)
+  for(const v of [head,left,right])v[2]+=z
+ }
  if(kind==='approach'){head[2]-=.4*k;left[2]-=.4*k;right[2]-=.4*k}
  if(kind==='wave'){right[0]+=(.12+.17*Math.sin(11*s))*k;right[1]+=.69*k;right[2]-=.18*k}
  if(kind==='welcome'){left[0]-=.48*k;right[0]+=.48*k;left[1]+=.39*k;right[1]+=.39*k}
@@ -109,8 +113,20 @@ function trackedReply(game,event,tr,p){
  if(!event)return
  if(event==='halt'||event==='resume'){
   if(game.stop!==(event==='halt'))game.action('halt')
- }else if(!game.stop&&!game.act&&game.t>=game.cool)game.reply(event,poseFeatures(tr,p))
+ }else if(!game.passing&&!game.stop&&!game.act&&game.t>=game.cool)game.reply(event,poseFeatures(tr,p))
 }
 function atRest(game){
  game.reset();game.armed=false;game.z=game.dist=2.2;game.notice=true;game.tip='请先校准'
+}
+
+// The headset and desktop replay share one observation path, including loss of tracking.
+function updateTracked(g,tr,p,dt){
+ const event=tr.feed(p)
+ const ok=!!tr.prev&&!tr.reacquiring&&tr.hold.crossed==null
+ if(!ok&&(g.pipe||g.act&&g.act.cancelled==null))invalidate(g,'追踪中断或示停，已撤销')
+ const track={ready:ok&&!!tr.base&&!tr.stopped,x:tr.prev?p.head[0]:g.x,z:tr.prev?2.2+p.head[2]:g.z}
+ g.advance(dt,{track})
+ trackedReply(g,event,tr,p)
+ g.commit(ok)
+ return event
 }
