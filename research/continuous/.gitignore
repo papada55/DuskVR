@@ -1,0 +1,6 @@
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+.venv/

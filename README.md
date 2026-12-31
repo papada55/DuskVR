@@ -4,7 +4,7 @@
 
 **[下载 Ubuntu 轻量安装包（8.64 MB）](release/DuskVR-3.2-Online-Ubuntu-x86_64-RTX5090.tar.xz?raw=true)** · [校验文件](release/DuskVR-3.2-Online-Ubuntu-x86_64-RTX5090.tar.xz.sha256) · [完整启动说明](打开方法.txt) · [实测结果](validation/README.md)
 
-> **连续动作研究** · [六类独立验收与新演员测试](research/continuous/RESULTS.md) · [Qwen3.5-4B 接入约定](research/continuous/ENCODER.md)
+> **连续动作研究** · [LoRA、动作生成器与离线推理](research/continuous/README.md) · [六类独立验收与新演员测试](research/continuous/RESULTS.md) · [Qwen3.5-4B 接入约定](research/continuous/ENCODER.md)
 >
 > 研究版有 6 种回应通过独立测试。游戏版可试演的 30 种回应由另一套流程提供。
 
