@@ -4,6 +4,10 @@
 
 **[下载 Ubuntu 轻量安装包（8.64 MB）](release/DuskVR-3.2-Online-Ubuntu-x86_64-RTX5090.tar.xz?raw=true)** · [校验文件](release/DuskVR-3.2-Online-Ubuntu-x86_64-RTX5090.tar.xz.sha256) · [完整启动说明](打开方法.txt) · [实测结果](validation/README.md)
 
+> **连续动作研究** · [六类独立验收与新演员测试](research/continuous/RESULTS.md) · [Qwen3.5-4B 接入约定](research/continuous/ENCODER.md)
+>
+> 研究版有 6 种回应通过独立测试。游戏版可试演的 30 种回应由另一套流程提供。
+
 ## 第一次玩
 
 1. 准备 Ubuntu 24.04 x86-64 桌面、RTX 5090、支持 CUDA 13 的 NVIDIA 驱动和桌面浏览器。建议留出 20 GB 空间。
